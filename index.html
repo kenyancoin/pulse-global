@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#07040e" />
   <title>PULSE · GLOBAL | Releases, Kenya & World Radar</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Outfit:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Outfit:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     :root {
@@ -27,10 +32,22 @@
       --font-body: "Plus Jakarta Sans", -apple-system, sans-serif;
     }
 
-    body[data-font="minimal"] { --font-display: "Outfit", sans-serif; --font-body: "Inter", sans-serif; }
-    body[data-font="editorial"] { --font-display: "Cormorant Garamond", Georgia, serif; --font-body: "Plus Jakarta Sans", sans-serif; }
-    body[data-font="cyber"] { --font-display: "Space Grotesk", sans-serif; --font-body: "JetBrains Mono", monospace; }
-    body[data-font="avant"] { --font-display: "Syne", sans-serif; --font-body: "DM Sans", sans-serif; }
+    body[data-font="minimal"] {
+      --font-display: "Outfit", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    body[data-font="editorial"] {
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+    }
+    body[data-font="cyber"] {
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "JetBrains Mono", monospace;
+    }
+    body[data-font="avant"] {
+      --font-display: "Syne", sans-serif;
+      --font-body: "DM Sans", sans-serif;
+    }
 
     * {
       box-sizing: border-box;
@@ -41,7 +58,12 @@
     }
 
     body {
-      background: radial-gradient(circle at 22% 0%, #2a1254 0%, #100722 45%, var(--bg-main) 82%);
+      background: radial-gradient(
+        circle at 22% 0%,
+        #2a1254 0%,
+        #100722 45%,
+        var(--bg-main) 82%
+      );
       color: var(--text-main);
       font-size: 12.2px;
       font-weight: 300;
@@ -56,7 +78,10 @@
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: rgba(192, 132, 252, 0.25); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(192, 132, 252, 0.25);
+      border-radius: 10px;
+    }
 
     /* Navbar */
     .navbar {
@@ -77,7 +102,7 @@
     .nav-left, .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.48rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -155,7 +180,12 @@
 
     /* IN-GAME OFFICIAL UPDATES BAR */
     .ingame-bar {
-      background: linear-gradient(90deg, rgba(88, 28, 135, 0.35), rgba(17, 10, 32, 0.95), rgba(6, 78, 59, 0.28));
+      background: linear-gradient(
+        90deg,
+        rgba(88, 28, 135, 0.35),
+        rgba(17, 10, 32, 0.95),
+        rgba(6, 78, 59, 0.28)
+      );
       border-bottom: 1px solid var(--border);
       padding: 0.42rem 1.25rem;
       display: flex;
@@ -235,11 +265,27 @@
     }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #faf5ff; }
-    .btn-emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
-    .btn-rose { background: linear-gradient(135deg, #fb7185, #be185d); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #fde047, #eab308); color: #1c1917; }
-    .btn-outline { background: rgba(192, 132, 252, 0.06); border: 1px solid var(--border-strong); color: var(--text-main); }
+    .btn-primary {
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      color: #faf5ff;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #022c22;
+    }
+    .btn-rose {
+      background: linear-gradient(135deg, #fb7185, #be185d);
+      color: #fff;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: #1c1917;
+    }
+    .btn-outline {
+      background: rgba(192, 132, 252, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
     .btn-outline:hover { background: rgba(192, 132, 252, 0.16); }
 
     .badge-dot {
@@ -307,7 +353,11 @@
       transition: 0.15s;
     }
     .cat-item:hover { background: rgba(192, 132, 252, 0.08); color: #fff; }
-    .cat-item.active { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; font-weight: 500; }
+    .cat-item.active {
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+      font-weight: 500;
+    }
     .cat-count { font-size: 0.64rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
     /* Hero Spotlight */
@@ -336,7 +386,12 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(10, 5, 22, 0.96) 0%, rgba(22, 10, 44, 0.75) 55%, rgba(12, 6, 24, 0.4) 100%);
+      background: linear-gradient(
+        90deg,
+        rgba(10, 5, 22, 0.96) 0%,
+        rgba(22, 10, 44, 0.75) 55%,
+        rgba(12, 6, 24, 0.4) 100%
+      );
     }
 
     .hero-content {
@@ -515,7 +570,12 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(to top, rgba(18, 12, 34, 0.96) 0%, rgba(18, 12, 34, 0.15) 55%, rgba(7, 4, 14, 0.48) 100%);
+      background: linear-gradient(
+        to top,
+        rgba(18, 12, 34, 0.96) 0%,
+        rgba(18, 12, 34, 0.15) 55%,
+        rgba(7, 4, 14, 0.48) 100%
+      );
       pointer-events: none;
     }
 
@@ -552,7 +612,11 @@
       padding-left: 3px;
       transition: 0.2s;
     }
-    .play-overlay-btn:hover { background: #a855f7; border-color: #d8b4fe; transform: translate(-50%, -50%) scale(1.08); }
+    .play-overlay-btn:hover {
+      background: #a855f7;
+      border-color: #d8b4fe;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
 
     .cat-tag {
       font-size: 0.58rem;
@@ -714,10 +778,26 @@
       text-decoration: none;
     }
     .icon-btn:hover { color: #fff; border-color: var(--border-strong); }
-    .icon-btn.tracked { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.5); color: #e9d5ff; }
-    .icon-btn.saved { background: rgba(245, 196, 81, 0.18); border-color: rgba(245, 196, 81, 0.42); color: var(--gold); }
-    .icon-btn.trailer-pill { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.38); color: #fecdd3; }
-    .icon-btn.ticket-pill { background: rgba(245, 196, 81, 0.15); border-color: rgba(245, 196, 81, 0.45); color: #fde68a; }
+    .icon-btn.tracked {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+    }
+    .icon-btn.saved {
+      background: rgba(245, 196, 81, 0.18);
+      border-color: rgba(245, 196, 81, 0.42);
+      color: var(--gold);
+    }
+    .icon-btn.trailer-pill {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.38);
+      color: #fecdd3;
+    }
+    .icon-btn.ticket-pill {
+      background: rgba(245, 196, 81, 0.15);
+      border-color: rgba(245, 196, 81, 0.45);
+      color: #fde68a;
+    }
 
     /* Right Sidebar */
     .sidebar-right {
@@ -787,7 +867,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
@@ -801,7 +881,13 @@
       justify-content: space-between;
       align-items: center;
     }
-    .close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.35rem; cursor: pointer; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
     .modal-body { padding: 1.1rem; max-height: 82vh; overflow-y: auto; }
 
     .form-group {
@@ -839,6 +925,19 @@
       color: var(--text-dim);
       margin-bottom: 0.55rem;
       line-height: 1.4;
+    }
+
+    .rss-saved-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.6rem;
+      background: rgba(6, 3, 14, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      font-size: 0.72rem;
+      gap: 0.5rem;
     }
 
     .toast {
@@ -885,7 +984,7 @@
     <div class="nav-left">
       <div class="brand">
         <span class="brand-light">PULSE</span><span class="brand-accent">GLOBAL</span>
-        <span class="brand-tag" id="mode-badge">CLOUD LIVE</span>
+        <span class="brand-tag" id="mode-badge">PWA LIVE</span>
       </div>
       <div class="view-tabs">
         <button class="tab-btn active" data-view="all">All Radar</button>
@@ -893,7 +992,9 @@
         <button class="tab-btn events-tab" data-view="events">🎪 Events & Tickets</button>
         <button class="tab-btn trailers-tab" data-view="trailers">🎬 Trailers</button>
         <button class="tab-btn" data-view="calendar">📅 Calendar</button>
-        <button class="tab-btn" data-view="watchlist">⭐ Watchlist <span id="watchlist-count">0</span></button>
+        <button class="tab-btn" data-view="watchlist">
+          ⭐ Watchlist <span id="watchlist-count">0</span>
+        </button>
       </div>
     </div>
 
@@ -904,6 +1005,7 @@
         <option value="cyber">Aa: Cyber Mono</option>
         <option value="avant">Aa: Avant Display</option>
       </select>
+      <button class="btn btn-gold" id="install-pwa-btn" style="display:none;">📲 Install App</button>
       <button class="btn btn-primary" id="sync-live-btn">⚡ Sync All Live</button>
       <button class="btn btn-emerald" id="open-add-btn">+ Track</button>
       <button class="btn btn-outline" id="open-alert-cfg-btn">📡 Phone Alerts</button>
@@ -922,8 +1024,18 @@
       </div>
     </div>
     <div style="display:flex; gap:0.4rem; align-items:center; flex-shrink:0;">
-      <a id="ingame-official-link" class="btn btn-outline" target="_blank" rel="noopener" style="padding:0.22rem 0.65rem; font-size:0.66rem;">Official Note ↗</a>
-      <button class="btn btn-emerald" onclick="switchView('patches')" style="padding:0.22rem 0.65rem; font-size:0.66rem;">All Patches</button>
+      <a
+        id="ingame-official-link"
+        class="btn btn-outline"
+        target="_blank"
+        rel="noopener"
+        style="padding:0.22rem 0.65rem; font-size:0.66rem;"
+      >Official Note ↗</a>
+      <button
+        class="btn btn-emerald"
+        onclick="switchView('patches')"
+        style="padding:0.22rem 0.65rem; font-size:0.66rem;"
+      >All Patches</button>
     </div>
   </div>
 
@@ -931,12 +1043,24 @@
     <aside class="panel sidebar-left">
       <div class="filter-group">
         <div class="filter-title">Search Releases, Patches & Kenya</div>
-        <input type="text" id="search-input" class="search-box" placeholder="Kenya, EA FC, Konami, Dune..." />
+        <input
+          type="text"
+          id="search-input"
+          class="search-box"
+          placeholder="Kenya, EA FC, Konami, Dune..."
+        />
       </div>
 
       <div class="filter-group">
         <div class="filter-title">Categories</div>
         <ul class="cat-list" id="category-list"></ul>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Your Custom Sources</div>
+        <button class="btn btn-outline" style="width:100%; justify-content:center;" id="open-feeds-btn">
+          📰 Manage RSS Feeds
+        </button>
       </div>
     </aside>
 
@@ -948,11 +1072,16 @@
           <div>
             <span class="hero-eyebrow">KENYA & GLOBAL RADAR · EAT (UTC+3)</span>
             <h1>Live Releases, Kenya & Africa News, Patches & Tickets</h1>
-            <p>Streaming <strong>Capital FM, KBC, BBC Africa, TechCabal & BBC Football</strong> with instant <strong>Telegram & Discord</strong> phone alerts.</p>
+            <p>
+              Streaming <strong>Capital FM, KBC, BBC Africa, TechCabal & custom RSS feeds</strong>
+              with Telegram/Discord phone alerts & PWA install.
+            </p>
           </div>
           <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
             <div class="eat-clock" id="eat-clock">EAT --:--:--</div>
-            <button class="btn btn-emerald" onclick="setRegionFilter('Africa & Kenya')">🇰🇪 Kenya & Africa</button>
+            <button class="btn btn-emerald" onclick="setRegionFilter('Africa & Kenya')">
+              🇰🇪 Kenya & Africa
+            </button>
             <button class="btn btn-gold" onclick="switchView('events')">🎟️ Events</button>
           </div>
         </div>
@@ -967,8 +1096,12 @@
             <p id="theater-sub">Watch official movie & game trailers directly in the theater.</p>
           </div>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" id="inline-mode-btn" onclick="cyclePlayerMode('inline')">Source: YouTube</button>
-            <a id="theater-yt-link" class="btn btn-outline" target="_blank" rel="noopener">YouTube ↗</a>
+            <button class="btn btn-primary" id="inline-mode-btn" onclick="cyclePlayerMode('inline')">
+              Source: YouTube
+            </button>
+            <a id="theater-yt-link" class="btn btn-outline" target="_blank" rel="noopener">
+              YouTube ↗
+            </a>
           </div>
         </div>
       </section>
@@ -1000,7 +1133,81 @@
     </aside>
   </div>
 
-  <!-- Phone & Chat Alerts Setup Modal (Update #2) -->
+  <!-- Custom RSS Feeds Manager Modal -->
+  <div class="modal-overlay" id="feeds-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📰 Custom RSS Feed Sources</h3>
+        <button class="close-btn" onclick="closeFeedsModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="cfg-section">
+          <h4>1-Click Suggested International Feeds</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem;">
+            <button
+              class="btn btn-outline"
+              onclick="quickAddRss('Al Jazeera','https://www.aljazeera.com/xml/rss/all.xml','Politics','Global')"
+            >+ Al Jazeera</button>
+            <button
+              class="btn btn-outline"
+              onclick="quickAddRss('IGN Gaming','https://feeds.ign.com/ign/games-all','Gaming','Global')"
+            >+ IGN Gaming</button>
+            <button
+              class="btn btn-outline"
+              onclick="quickAddRss('Variety Movies','https://variety.com/v/film/feed/','Movies','Global')"
+            >+ Variety Movies</button>
+            <button
+              class="btn btn-outline"
+              onclick="quickAddRss('CoinDesk','https://www.coindesk.com/arc/outboundfeeds/rss/','Business','Global')"
+            >+ CoinDesk</button>
+          </div>
+        </div>
+
+        <div class="cfg-section">
+          <h4>Add Any Website RSS URL</h4>
+          <div class="form-group">
+            <input type="text" id="rss-name-input" placeholder="Source Name (e.g. Nation Africa)" />
+          </div>
+          <div class="form-group">
+            <input type="url" id="rss-url-input" placeholder="https://.../feed/" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+            <div class="form-group">
+              <select id="rss-cat-input">
+                <option value="Politics">Politics & World</option>
+                <option value="Business">Business</option>
+                <option value="Tech">Tech & Space</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Movies">Movies & TV</option>
+                <option value="Sports">Sports</option>
+                <option value="Travel">Travel</option>
+                <option value="Culture">Culture</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <select id="rss-reg-input">
+                <option value="Africa & Kenya">Africa & Kenya</option>
+                <option value="Global">Global</option>
+                <option value="North America">North America</option>
+                <option value="Europe">Europe</option>
+                <option value="Asia-Pacific">Asia-Pacific</option>
+              </select>
+            </div>
+          </div>
+          <button
+            class="btn btn-emerald"
+            style="width:100%; justify-content:center;"
+            id="add-rss-btn"
+          >Add Feed & Sync Now</button>
+        </div>
+
+        <div class="filter-title">Active Custom Feeds</div>
+        <div id="custom-feeds-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone & Chat Alerts Setup Modal -->
   <div class="modal-overlay" id="alert-cfg-modal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1016,7 +1223,9 @@
 
         <div class="cfg-section">
           <h4>2. Discord Webhook (Instant Mobile Ping)</h4>
-          <p class="cfg-hint">In Discord: Server/Channel Settings → Integrations → Webhooks → Copy Webhook URL. Stored only in your browser.</p>
+          <p class="cfg-hint">
+            Discord: Server Settings → Integrations → Webhooks → Copy URL. Saved only in your browser.
+          </p>
           <div class="form-group" style="margin-bottom:0.5rem;">
             <input type="url" id="discord-webhook-input" placeholder="https://discord.com/api/webhooks/..." />
           </div>
@@ -1025,7 +1234,9 @@
 
         <div class="cfg-section">
           <h4>3. Telegram Bot (Direct to Phone)</h4>
-          <p class="cfg-hint">Message <strong>@BotFather</strong> for a Bot Token, and <strong>@userinfobot</strong> for your Chat ID. Stored privately in your browser.</p>
+          <p class="cfg-hint">
+            Message <strong>@BotFather</strong> for a Bot Token, and <strong>@userinfobot</strong> for your Chat ID.
+          </p>
           <div class="form-group" style="margin-bottom:0.5rem;">
             <input type="text" id="tg-token-input" placeholder="Bot Token (e.g. 123456:ABC-DEF...)" />
           </div>
@@ -1040,7 +1251,11 @@
           Auto-ping phone once per day if any tracked release/event drops TODAY
         </label>
 
-        <button class="btn btn-gold" style="width:100%; justify-content:center; padding:0.6rem;" id="save-alert-cfg-btn">Save Alert Settings</button>
+        <button
+          class="btn btn-gold"
+          style="width:100%; justify-content:center; padding:0.6rem;"
+          id="save-alert-cfg-btn"
+        >Save Alert Settings</button>
       </div>
     </div>
   </div>
@@ -1056,8 +1271,12 @@
       <div class="theater-bar">
         <span id="modal-trailer-sub" style="font-size:0.73rem; color:var(--text-muted);"></span>
         <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="modal-mode-btn" onclick="cyclePlayerMode('modal')">Source: YouTube</button>
-          <a id="modal-trailer-yt" class="btn btn-outline" target="_blank" rel="noopener">YouTube ↗</a>
+          <button class="btn btn-primary" id="modal-mode-btn" onclick="cyclePlayerMode('modal')">
+            Source: YouTube
+          </button>
+          <a id="modal-trailer-yt" class="btn btn-outline" target="_blank" rel="noopener">
+            YouTube ↗
+          </a>
         </div>
       </div>
     </div>
@@ -1119,7 +1338,11 @@
           <label>Summary / Notes</label>
           <textarea id="new-desc" rows="2" placeholder="Venue, lineup, platforms, or details..."></textarea>
         </div>
-        <button class="btn btn-emerald" style="width:100%; justify-content:center; padding:0.6rem;" id="save-custom-btn">Save & Track</button>
+        <button
+          class="btn btn-emerald"
+          style="width:100%; justify-content:center; padding:0.6rem;"
+          id="save-custom-btn"
+        >Save & Track</button>
       </div>
     </div>
   </div>
@@ -1147,63 +1370,99 @@
 
     const STUDIO_FEED_SEED = [
       {
-        id: "st-ea-fc", studio: "EA", game: "EA SPORTS FC 26", tag: "EVENT", date: "2026-12-18",
+        id: "st-ea-fc",
+        studio: "EA",
+        game: "EA SPORTS FC 26",
+        tag: "EVENT",
+        date: "2026-12-18",
         title: "FC 26 Holiday Promo, Live Ultimate Team SBCs & Pitch Notes",
-        summary: "Official Electronic Arts live tuning, squad building challenges, and seasonal Ultimate Team campaign updates.",
+        summary: "Official Electronic Arts live tuning, SBCs, and Ultimate Team campaign updates.",
         url: "https://www.ea.com/games/ea-sports-fc/fc-26/news",
         officialSite: "https://www.ea.com/games/ea-sports-fc/fc-26/news"
       },
       {
-        id: "st-konami-ef", studio: "KONAMI", game: "eFootball™", tag: "EVENT", date: "2026-12-18",
+        id: "st-konami-ef",
+        studio: "KONAMI",
+        game: "eFootball™",
+        tag: "EVENT",
+        date: "2026-12-18",
         title: "eFootball™ Festive Campaign, Epic Packs & Maintenance Schedule",
-        summary: "Official KONAMI weekly live-update ratings, login bonus campaigns, and PvP event competitions.",
+        summary: "Official KONAMI weekly live-update ratings, login bonuses, and PvP campaigns.",
         url: "https://www.konami.com/efootball/en/",
         officialSite: "https://www.konami.com/efootball/en/"
       },
       {
-        id: "st-ea-apex", studio: "EA", game: "Apex Legends", tag: "PATCH", date: "2026-12-17",
+        id: "st-ea-apex",
+        studio: "EA",
+        game: "Apex Legends",
+        tag: "PATCH",
+        date: "2026-12-17",
         title: "Apex Legends Live Balance & Collection Event Notes",
-        summary: "Official Respawn & EA weapon tuning, Legend adjustments, and limited-time mode rotation.",
+        summary: "Official Respawn & EA weapon tuning, Legend adjustments, and LTM rotation.",
         url: "https://www.ea.com/games/apex-legends/news",
         officialSite: "https://www.ea.com/games/apex-legends/news"
       },
       {
-        id: "st-konami-ygo", studio: "KONAMI", game: "Yu-Gi-Oh! Master Duel", tag: "EVENT", date: "2026-12-16",
+        id: "st-konami-ygo",
+        studio: "KONAMI",
+        game: "Yu-Gi-Oh! Master Duel",
+        tag: "EVENT",
+        date: "2026-12-16",
         title: "New Selection Pack & Duelist Cup Official Notice",
-        summary: "Official KONAMI banlist updates, featured card packs, and ranked cup rewards.",
+        summary: "Official KONAMI banlist updates, featured card packs, and ranked rewards.",
         url: "https://www.konami.com/yugioh/masterduel/",
         officialSite: "https://www.konami.com/yugioh/masterduel/"
       },
       {
-        id: "st-valve-cs2", studio: "Valve", game: "Counter-Strike 2", tag: "PATCH", date: "2026-12-16",
+        id: "st-valve-cs2",
+        studio: "Valve",
+        game: "Counter-Strike 2",
+        tag: "PATCH",
+        date: "2026-12-16",
         title: "Counter-Strike 2 Release Notes & Premier Map Updates",
         summary: "Official Valve gameplay fixes, Armory updates, and server performance patches.",
         url: "https://www.counter-strike.net/news",
         officialSite: "https://www.counter-strike.net/news"
       },
       {
-        id: "st-ggg-poe2", studio: "GGG", game: "Path of Exile 2", tag: "PATCH", date: "2026-12-15",
+        id: "st-ggg-poe2",
+        studio: "GGG",
+        game: "Path of Exile 2",
+        tag: "PATCH",
+        date: "2026-12-15",
         title: "Path of Exile 2 — 1.0 Post-Launch Hotfixes & Endgame Tuning",
-        summary: "Official Grinding Gear Games patch notes covering boss drops, skill balance, and server stability.",
+        summary: "Official Grinding Gear Games patch notes on boss drops, skills, and stability.",
         url: "https://pathofexile2.com/",
         officialSite: "https://pathofexile2.com/"
       },
       {
-        id: "st-krafton-pubg", studio: "Krafton", game: "PUBG: BATTLEGROUNDS", tag: "PATCH", date: "2026-12-14",
+        id: "st-krafton-pubg",
+        studio: "Krafton",
+        game: "PUBG: BATTLEGROUNDS",
+        tag: "PATCH",
+        date: "2026-12-14",
         title: "PUBG Winter Map Event & Weapon Balance Update",
-        summary: "Official Krafton patch notes, ranked season rotation, and winter survival events.",
+        summary: "Official Krafton patch notes, ranked rotation, and winter survival events.",
         url: "https://pubg.com/en/news",
         officialSite: "https://pubg.com/en/news"
       },
       {
-        id: "st-netease-mr", studio: "NetEase", game: "Marvel Rivals", tag: "EVENT", date: "2026-12-15",
+        id: "st-netease-mr",
+        studio: "NetEase",
+        game: "Marvel Rivals",
+        tag: "EVENT",
+        date: "2026-12-15",
         title: "Marvel Rivals Seasonal Hero Balance & Holiday Skins",
-        summary: "Official NetEase seasonal patch notes, hero team-up adjustments, and limited-time event.",
+        summary: "Official NetEase seasonal patch notes, team-up adjustments, and holiday event.",
         url: "https://www.marvelrivals.com/",
         officialSite: "https://www.marvelrivals.com/"
       },
       {
-        id: "st-mojang-mc", studio: "Mojang", game: "Minecraft", tag: "PATCH", date: "2026-12-14",
+        id: "st-mojang-mc",
+        studio: "Mojang",
+        game: "Minecraft",
+        tag: "PATCH",
+        date: "2026-12-14",
         title: "Minecraft Snapshot & Bedrock Game Drop Updates",
         summary: "Official Mojang biome updates, mob changes, and Java/Bedrock release notes.",
         url: "https://www.minecraft.net/en-us/articles",
@@ -1213,160 +1472,337 @@
 
     const SEED_ITEMS = [
       {
-        id: "evt-1", title: "SolFest 2026 — Uhuru Gardens (Nairobi)", category: "Events", region: "Africa & Kenya",
-        date: "2026-12-18", source: "Uhuru Gardens, Nairobi",
-        desc: "Three-night flagship Kenyan music & electronic festival by Sauti Sol & Sol Group (Dec 17–19).",
-        wiki: "Sauti_Sol", ticketUrl: "https://solfest.hustlesasa.shop/", ticketLabel: "🎟️ Buy Tickets on Hustlesasa", url: ""
+        id: "evt-1",
+        title: "SolFest 2026 — Uhuru Gardens (Nairobi)",
+        category: "Events",
+        region: "Africa & Kenya",
+        date: "2026-12-18",
+        source: "Uhuru Gardens, Nairobi",
+        desc: "Three-night flagship Kenyan music festival by Sauti Sol & Sol Group (Dec 17–19).",
+        wiki: "Sauti_Sol",
+        ticketUrl: "https://solfest.hustlesasa.shop/",
+        ticketLabel: "🎟️ Buy Tickets on Hustlesasa",
+        url: ""
       },
       {
-        id: "evt-2", title: "Jack White Live at Masshouse (Nairobi)", category: "Events", region: "Africa & Kenya",
-        date: "2026-12-18", source: "Masshouse, Ngong Racecourse",
+        id: "evt-2",
+        title: "Jack White Live at Masshouse (Nairobi)",
+        category: "Events",
+        region: "Africa & Kenya",
+        date: "2026-12-18",
+        source: "Masshouse, Ngong Racecourse",
         desc: "Rock icon Jack White wraps his African tour tonight in Nairobi. Passes from KES 4,500.",
-        wiki: "Jack_White", ticketUrl: "https://jackwhite.hustlesasa.shop/", ticketLabel: "🎟️ Buy Tickets (KES 4,500+)", url: ""
+        wiki: "Jack_White",
+        ticketUrl: "https://jackwhite.hustlesasa.shop/",
+        ticketLabel: "🎟️ Buy Tickets (KES 4,500+)",
+        url: ""
       },
       {
-        id: "evt-3", title: "Konshens Live: Dancehall Detention", category: "Events", region: "Africa & Kenya",
-        date: "2026-12-18", source: "Sarit Expo Centre, Nairobi",
-        desc: "Highschool Reunion dancehall showcase live at Sarit Expo Centre tonight. Regular KES 6,000 · VIP KES 11,000.",
-        wiki: "Konshens", ticketUrl: "https://tikiti.co.ke/", ticketLabel: "🎟️ Buy Tickets on Tikiti", url: ""
+        id: "evt-3",
+        title: "Konshens Live: Dancehall Detention",
+        category: "Events",
+        region: "Africa & Kenya",
+        date: "2026-12-18",
+        source: "Sarit Expo Centre, Nairobi",
+        desc: "Dancehall showcase live at Sarit Expo Centre tonight. Regular KES 6,000 · VIP KES 11,000.",
+        wiki: "Konshens",
+        ticketUrl: "https://tikiti.co.ke/",
+        ticketLabel: "🎟️ Buy Tickets on Tikiti",
+        url: ""
       },
       {
-        id: "evt-4", title: "HSBC SVNS 2 Nairobi — International Rugby", category: "Sports", region: "Africa & Kenya",
-        date: "2027-01-23", source: "Talanta Sports Stadium, Nairobi",
-        desc: "World Rugby Sevens Challenger Series stops in Nairobi (Jan 23–24). Passes from KES 1,500.",
-        wiki: "Kenya_national_rugby_sevens_team", ticketUrl: "https://tikohub.com/", ticketLabel: "🎟️ Buy Tickets on TikoHUB", url: ""
+        id: "evt-4",
+        title: "HSBC SVNS 2 Nairobi — International Rugby",
+        category: "Sports",
+        region: "Africa & Kenya",
+        date: "2027-01-23",
+        source: "Talanta Sports Stadium, Nairobi",
+        desc: "World Rugby Sevens Challenger Series stops in Nairobi (Jan 23–24). KES 1,500+.",
+        wiki: "Kenya_national_rugby_sevens_team",
+        ticketUrl: "https://tikohub.com/",
+        ticketLabel: "🎟️ Buy Tickets on TikoHUB",
+        url: ""
       },
       {
-        id: "evt-5", title: "69th Annual Grammy Awards (Los Angeles)", category: "Events", region: "North America",
-        date: "2027-02-07", source: "Crypto.com Arena · ABC / Disney+",
-        desc: "RAYE (11 noms), ROSALÍA (9), Bruno Mars, Taylor Swift & Olivia Rodrigo headline music's biggest night.",
-        wiki: "69th_Annual_Grammy_Awards", ticketUrl: "https://www.grammy.com/awards", ticketLabel: "🪪 Official Academy & Broadcast Info", url: ""
+        id: "evt-5",
+        title: "69th Annual Grammy Awards (Los Angeles)",
+        category: "Events",
+        region: "North America",
+        date: "2027-02-07",
+        source: "Crypto.com Arena · ABC / Disney+",
+        desc: "RAYE (11 noms), ROSALÍA (9), Bruno Mars & Taylor Swift headline music's biggest night.",
+        wiki: "69th_Annual_Grammy_Awards",
+        ticketUrl: "https://www.grammy.com/awards",
+        ticketLabel: "🪪 Official Academy & Broadcast Info",
+        url: ""
       },
       {
-        id: "evt-6", title: "99th Academy Awards (The Oscars 2027)", category: "Events", region: "North America",
-        date: "2027-03-14", source: "Dolby Theatre, Hollywood",
-        desc: "Cinema's premier awards night honoring Dune: Part Three, The Odyssey & global filmmaking.",
-        wiki: "99th_Academy_Awards", ticketUrl: "https://www.oscars.org/", ticketLabel: "🪪 Official Oscars Portal", url: ""
+        id: "evt-6",
+        title: "99th Academy Awards (The Oscars 2027)",
+        category: "Events",
+        region: "North America",
+        date: "2027-03-14",
+        source: "Dolby Theatre, Hollywood",
+        desc: "Cinema's premier awards night honoring Dune: Part Three, The Odyssey & global film.",
+        wiki: "99th_Academy_Awards",
+        ticketUrl: "https://www.oscars.org/",
+        ticketLabel: "🪪 Official Oscars Portal",
+        url: ""
       },
       {
-        id: "evt-7", title: "Coachella Valley Music & Arts Festival 2027", category: "Events", region: "North America",
-        date: "2027-04-09", source: "Empire Polo Club, California",
+        id: "evt-7",
+        title: "Coachella Valley Music & Arts Festival 2027",
+        category: "Events",
+        region: "North America",
+        date: "2027-04-09",
+        source: "Empire Polo Club, California",
         desc: "Two weekends (Apr 9–11 & 16–18) headlined by Dua Lipa, Tame Impala & SZA.",
-        wiki: "Coachella", ticketUrl: "https://www.coachella.com/passes", ticketLabel: "🎟️ Festival Passes & Waitlist", url: ""
+        wiki: "Coachella",
+        ticketUrl: "https://www.coachella.com/passes",
+        ticketLabel: "🎟️ Festival Passes & Waitlist",
+        url: ""
       },
       {
-        id: "evt-8", title: "80th Cannes Film Festival (La Croisette)", category: "Events", region: "Europe",
-        date: "2027-05-11", source: "Palais des Festivals, France",
-        desc: "Milestone 80th edition (May 11–22). Accreditation & 3 Days in Cannes registration opens Feb 2027.",
-        wiki: "Cannes_Film_Festival", ticketUrl: "https://www.festival-cannes.com/en/take-part/accreditations/", ticketLabel: "🪪 Register / Accreditation", url: ""
+        id: "evt-8",
+        title: "80th Cannes Film Festival (La Croisette)",
+        category: "Events",
+        region: "Europe",
+        date: "2027-05-11",
+        source: "Palais des Festivals, France",
+        desc: "Milestone 80th edition (May 11–22). Accreditation opens Feb 2027.",
+        wiki: "Cannes_Film_Festival",
+        ticketUrl: "https://www.festival-cannes.com/en/take-part/accreditations/",
+        ticketLabel: "🪪 Register / Accreditation",
+        url: ""
       },
       {
-        id: "gam-1", title: "Path of Exile 2 — 1.0 Full Release", category: "Gaming", region: "Global",
-        date: "2026-12-11", source: "Grinding Gear Games · PC / Consoles", searchQuery: "Path of Exile 2",
+        id: "gam-1",
+        title: "Path of Exile 2 — 1.0 Full Release",
+        category: "Gaming",
+        region: "Global",
+        date: "2026-12-11",
+        source: "Grinding Gear Games · PC / Consoles",
+        searchQuery: "Path of Exile 2",
         desc: "Full campaign launch with Acts 5 & 6, new classes, and free-to-play global access.",
-        wiki: "Path_of_Exile_2", trailerId: "k1BfQnATN5U", url: ""
+        wiki: "Path_of_Exile_2",
+        trailerId: "k1BfQnATN5U",
+        url: ""
       },
       {
-        id: "gam-4", title: "Forza Horizon 6", category: "Gaming", region: "Global",
-        date: "2027-01-21", source: "Playground Games · PS5 / Xbox / PC", searchQuery: "Forza Horizon 5",
-        desc: "Explore Japan in over 550 cars with the Racers Paradise expansion arriving January 21.",
-        wiki: "Forza_Horizon_6", trailerId: "c6O5J-8dz90", url: ""
+        id: "gam-4",
+        title: "Forza Horizon 6",
+        category: "Gaming",
+        region: "Global",
+        date: "2027-01-21",
+        source: "Playground Games · PS5 / Xbox / PC",
+        searchQuery: "Forza Horizon 5",
+        desc: "Explore Japan in over 550 cars with the Racers Paradise expansion arriving Jan 21.",
+        wiki: "Forza_Horizon_6",
+        trailerId: "c6O5J-8dz90",
+        url: ""
       },
       {
-        id: "gam-6", title: "Fable (2027 Reboot)", category: "Gaming", region: "Europe",
-        date: "2027-02-23", source: "Xbox / PS5 / PC", searchQuery: "Fable",
+        id: "gam-6",
+        title: "Fable (2027 Reboot)",
+        category: "Gaming",
+        region: "Europe",
+        date: "2027-02-23",
+        source: "Xbox / PS5 / PC",
+        searchQuery: "Fable",
         desc: "Venture into Albion in Playground Games' open-world fantasy action RPG reboot.",
-        wiki: "Fable_(2027_video_game)", trailerId: "228B9kvO_G4", url: ""
+        wiki: "Fable_(2027_video_game)",
+        trailerId: "228B9kvO_G4",
+        url: ""
       },
       {
-        id: "gam-5", title: "Until Dawn 2", category: "Gaming", region: "North America",
-        date: "2027-01-28", source: "PlayStation 5", searchQuery: "Until Dawn",
-        desc: "Interactive survival horror sequel following a ghost-hunting crew on an abandoned island.",
-        wiki: "Until_Dawn", trailerId: "Ihfe5wPnxVY", url: ""
+        id: "gam-5",
+        title: "Until Dawn 2",
+        category: "Gaming",
+        region: "North America",
+        date: "2027-01-28",
+        source: "PlayStation 5",
+        searchQuery: "Until Dawn",
+        desc: "Interactive survival horror sequel following a ghost-hunting crew on an island.",
+        wiki: "Until_Dawn",
+        trailerId: "Ihfe5wPnxVY",
+        url: ""
       },
       {
-        id: "gam-7", title: "Tomb Raider: Legacy of Atlantis", category: "Gaming", region: "Global",
-        date: "2027-02-12", source: "Crystal Dynamics · PS5 / Xbox / PC", searchQuery: "Tomb Raider",
-        desc: "Unreal Engine 5 reimagining of Lara Croft's iconic 1996 expedition across Peru, Greece & Egypt.",
-        wiki: "Tomb_Raider", trailerId: "NyEBIG64vD0", url: ""
+        id: "gam-7",
+        title: "Tomb Raider: Legacy of Atlantis",
+        category: "Gaming",
+        region: "Global",
+        date: "2027-02-12",
+        source: "Crystal Dynamics · PS5 / Xbox / PC",
+        searchQuery: "Tomb Raider",
+        desc: "Unreal Engine 5 reimagining of Lara Croft's 1996 expedition across Peru & Egypt.",
+        wiki: "Tomb_Raider",
+        trailerId: "NyEBIG64vD0",
+        url: ""
       },
       {
-        id: "gam-3", title: "Stranger Than Heaven", category: "Gaming", region: "Global",
-        date: "2027-01-15", source: "RGG Studio · PC / PS5 / Xbox", searchQuery: "Like a Dragon",
+        id: "gam-3",
+        title: "Stranger Than Heaven",
+        category: "Gaming",
+        region: "Global",
+        date: "2027-01-15",
+        source: "RGG Studio · PC / PS5 / Xbox",
+        searchQuery: "Like a Dragon",
         desc: "Fifty-year action-adventure saga across modern Japan from Ryu Ga Gotoku Studio.",
-        wiki: "", trailerId: "DyDqXbM-1e8", url: ""
+        wiki: "",
+        trailerId: "DyDqXbM-1e8",
+        url: ""
       },
       {
-        id: "gam-2", title: "Professor Layton & the New World of Steam", category: "Gaming", region: "Asia-Pacific",
-        date: "2026-12-10", source: "LEVEL-5 · Switch / PS5 / PC", searchQuery: "Professor Layton",
+        id: "gam-2",
+        title: "Professor Layton & the New World of Steam",
+        category: "Gaming",
+        region: "Asia-Pacific",
+        date: "2026-12-10",
+        source: "LEVEL-5 · Switch / PS5 / PC",
+        searchQuery: "Professor Layton",
         desc: "Professor Layton and Luke tackle a new steampunk mystery in Steam Bison.",
-        wiki: "Professor_Layton_and_the_New_World_of_Steam", trailerId: "rC88zya7Ozg", url: ""
+        wiki: "Professor_Layton_and_the_New_World_of_Steam",
+        trailerId: "rC88zya7Ozg",
+        url: ""
       },
       {
-        id: "mov-1", title: "Avengers: Doomsday", category: "Movies", region: "Global",
-        date: "2026-12-18", source: "Marvel Studios", searchQuery: "Avengers Doomsday",
-        desc: "Avengers, Wakandans, Fantastic Four & X-Men unite against Doctor Doom. In theaters globally today.",
-        wiki: "Avengers:_Doomsday", trailerId: "UfNu7pcR0e8", ticketUrl: "https://www.fandango.com/", ticketLabel: "🎟️ Cinema Showtimes", url: ""
+        id: "mov-1",
+        title: "Avengers: Doomsday",
+        category: "Movies",
+        region: "Global",
+        date: "2026-12-18",
+        source: "Marvel Studios",
+        searchQuery: "Avengers Doomsday",
+        desc: "Avengers, Wakandans, Fantastic Four & X-Men unite against Doctor Doom. Out today.",
+        wiki: "Avengers:_Doomsday",
+        trailerId: "UfNu7pcR0e8",
+        ticketUrl: "https://www.fandango.com/",
+        ticketLabel: "🎟️ Cinema Showtimes",
+        url: ""
       },
       {
-        id: "mov-2", title: "Dune: Part Three", category: "Movies", region: "Global",
-        date: "2026-12-18", source: "Warner Bros.", searchQuery: "Dune Part Three",
-        desc: "Denis Villeneuve's epic conclusion to the Dune trilogy arrives in IMAX and cinemas today.",
-        wiki: "Dune:_Part_Three", trailerId: "NdvqHc56lE0", ticketUrl: "https://www.imax.com/", ticketLabel: "🎟️ Book IMAX Tickets", url: ""
+        id: "mov-2",
+        title: "Dune: Part Three",
+        category: "Movies",
+        region: "Global",
+        date: "2026-12-18",
+        source: "Warner Bros.",
+        searchQuery: "Dune Part Three",
+        desc: "Denis Villeneuve's conclusion to the Dune trilogy arrives in IMAX & cinemas today.",
+        wiki: "Dune:_Part_Three",
+        trailerId: "NdvqHc56lE0",
+        ticketUrl: "https://www.imax.com/",
+        ticketLabel: "🎟️ Book IMAX Tickets",
+        url: ""
       },
       {
-        id: "mov-4", title: "Children of Blood and Bone", category: "Movies", region: "Global",
-        date: "2027-01-15", source: "Paramount Pictures", searchQuery: "Children of Blood and Bone",
-        desc: "Fantasy epic adapted from Tomi Adeyemi's novel starring Thuso Mbedu, Damson Idris & Idris Elba.",
-        wiki: "Children_of_Blood_and_Bone_(film)", trailerId: "HnWvg90lQt8", url: ""
+        id: "mov-4",
+        title: "Children of Blood and Bone",
+        category: "Movies",
+        region: "Global",
+        date: "2027-01-15",
+        source: "Paramount Pictures",
+        searchQuery: "Children of Blood and Bone",
+        desc: "Fantasy epic adapted from Tomi Adeyemi's novel starring Thuso Mbedu & Idris Elba.",
+        wiki: "Children_of_Blood_and_Bone_(film)",
+        trailerId: "HnWvg90lQt8",
+        url: ""
       },
       {
-        id: "mov-5", title: "Spider-Man: Beyond the Spider-Verse", category: "Movies", region: "Global",
-        date: "2027-06-18", source: "Sony Pictures Animation", searchQuery: "Spider-Man Beyond the Spider-Verse",
-        desc: "Miles Morales returns for the finale of the Oscar-winning animated Spider-Verse trilogy.",
-        wiki: "Spider-Man:_Beyond_the_Spider-Verse", trailerId: "jvnKh_znwuE", url: ""
+        id: "mov-5",
+        title: "Spider-Man: Beyond the Spider-Verse",
+        category: "Movies",
+        region: "Global",
+        date: "2027-06-18",
+        source: "Sony Pictures Animation",
+        searchQuery: "Spider-Man Beyond the Spider-Verse",
+        desc: "Miles Morales returns for the finale of the animated Spider-Verse trilogy.",
+        wiki: "Spider-Man:_Beyond_the_Spider-Verse",
+        trailerId: "jvnKh_znwuE",
+        url: ""
       },
       {
-        id: "bus-1", title: "2027 Global AI & Semiconductor Capex Outlook", category: "Business", region: "North America",
-        date: "2026-12-22", source: "Market Watch Brief",
-        desc: "Q1 cloud infrastructure & next-gen AI accelerator shipment schedules update ahead of CES 2027.",
-        wiki: "Semiconductor", url: ""
+        id: "bus-1",
+        title: "2027 Global AI & Semiconductor Capex Outlook",
+        category: "Business",
+        region: "North America",
+        date: "2026-12-22",
+        source: "Market Watch Brief",
+        desc: "Q1 cloud infrastructure & next-gen AI accelerator schedules ahead of CES 2027.",
+        wiki: "Semiconductor",
+        url: ""
       },
       {
-        id: "bus-2", title: "East Africa Cross-Border Instant Payments Expansion", category: "Business", region: "Africa & Kenya",
-        date: "2027-01-05", source: "Regional Fintech Radar",
-        desc: "Updates on interoperability across mobile money wallets and regional banking corridors.",
-        wiki: "M-Pesa", url: ""
+        id: "bus-2",
+        title: "East Africa Cross-Border Instant Payments Expansion",
+        category: "Business",
+        region: "Africa & Kenya",
+        date: "2027-01-05",
+        source: "Regional Fintech Radar",
+        desc: "Updates on interoperability across mobile money wallets and regional banking.",
+        wiki: "M-Pesa",
+        url: ""
       },
       {
-        id: "pol-1", title: "World Economic Forum Annual Agenda (Davos 2027)", category: "Politics", region: "Europe",
-        date: "2027-01-18", source: "International Policy Tracker",
-        desc: "Global leaders, trade ministers, and tech regulators convene in Switzerland on AI & trade.",
-        wiki: "Davos", ticketUrl: "https://www.weforum.org/meetings/world-economic-forum-annual-meeting/", ticketLabel: "🪪 Official Forum Registration", url: ""
+        id: "pol-1",
+        title: "World Economic Forum Annual Agenda (Davos 2027)",
+        category: "Politics",
+        region: "Europe",
+        date: "2027-01-18",
+        source: "International Policy Tracker",
+        desc: "Global leaders, trade ministers, and tech regulators convene in Switzerland.",
+        wiki: "Davos",
+        ticketUrl: "https://www.weforum.org/meetings/world-economic-forum-annual-meeting/",
+        ticketLabel: "🪪 Official Forum Registration",
+        url: ""
       },
       {
-        id: "trv-1", title: "Holiday Air Travel & Nairobi–Europe/Gulf Route Updates", category: "Travel", region: "Africa & Kenya",
-        date: "2026-12-20", source: "Aviation & Visa Watch",
-        desc: "Seasonal widebody capacity additions at JKIA, Kenya eTA processing reminders, and baggage updates.",
-        wiki: "Jomo_Kenyatta_International_Airport", ticketUrl: "https://www.etakenya.go.ke/", ticketLabel: "🪪 Apply for Kenya eTA", url: ""
+        id: "trv-1",
+        title: "Holiday Air Travel & Nairobi–Europe/Gulf Route Updates",
+        category: "Travel",
+        region: "Africa & Kenya",
+        date: "2026-12-20",
+        source: "Aviation & Visa Watch",
+        desc: "Seasonal capacity additions at JKIA, Kenya eTA processing, and baggage updates.",
+        wiki: "Jomo_Kenyatta_International_Airport",
+        ticketUrl: "https://www.etakenya.go.ke/",
+        ticketLabel: "🪪 Apply for Kenya eTA",
+        url: ""
       },
       {
-        id: "trv-2", title: "Europe Digital Border (EES / ETIAS) Rollout Tracker", category: "Travel", region: "Europe",
-        date: "2027-01-10", source: "Schengen Mobility Desk",
-        desc: "Important entry/exit biometric registration timeline for international passport holders.",
-        wiki: "Schengen_Area", ticketUrl: "https://travel-europe.europa.eu/etias_en", ticketLabel: "🪪 Official ETIAS Portal", url: ""
+        id: "trv-2",
+        title: "Europe Digital Border (EES / ETIAS) Rollout Tracker",
+        category: "Travel",
+        region: "Europe",
+        date: "2027-01-10",
+        source: "Schengen Mobility Desk",
+        desc: "Entry/exit biometric registration timeline for international passport holders.",
+        wiki: "Schengen_Area",
+        ticketUrl: "https://travel-europe.europa.eu/etias_en",
+        ticketLabel: "🪪 Official ETIAS Portal",
+        url: ""
       },
       {
-        id: "tch-1", title: "CES 2027 — Global Consumer Tech Keynote", category: "Tech", region: "North America",
-        date: "2027-01-06", source: "Las Vegas Tech Summit",
-        desc: "Next-gen laptops, smart wearables, EVs, and robotics announcements from global brands.",
-        wiki: "Consumer_Electronics_Show", ticketUrl: "https://www.ces.tech/attend/", ticketLabel: "🎟️ Register for CES 2027", url: ""
+        id: "tch-1",
+        title: "CES 2027 — Global Consumer Tech Keynote",
+        category: "Tech",
+        region: "North America",
+        date: "2027-01-06",
+        source: "Las Vegas Tech Summit",
+        desc: "Next-gen laptops, smart wearables, EVs, and robotics announcements.",
+        wiki: "Consumer_Electronics_Show",
+        ticketUrl: "https://www.ces.tech/attend/",
+        ticketLabel: "🎟️ Register for CES 2027",
+        url: ""
       }
     ];
 
     const LS_KEY = "pulse_global_gh_v2";
     const ALERT_CFG_KEY = "pulse_alert_channels_v1";
+    const CUSTOM_RSS_KEY = "pulse_custom_rss_v1";
     let hasBackend = false;
+    let deferredInstallPrompt = null;
 
     let alertCfg = {
       discordWebhook: "",
@@ -1375,6 +1811,8 @@
       autoToday: true,
       lastAutoPingDate: ""
     };
+
+    let customFeeds = [];
 
     let state = {
       font: "editorial",
@@ -1385,8 +1823,18 @@
       tracked: ["mov-1", "evt-1", "evt-5"],
       wikiImages: JSON.parse(localStorage.getItem("pulse_wiki_cache") || "{}"),
       notifications: [
-        { id: "n1", text: "Update #2 Active: Telegram & Discord Phone Drop Alerts ready!", time: "Today", unread: true },
-        { id: "n2", text: "Live Kenya, Africa & Football feeds active.", time: "Live", unread: true }
+        {
+          id: "n1",
+          text: "Update #3 Active: Custom RSS Feed Manager & Installable PWA App!",
+          time: "Today",
+          unread: true
+        },
+        {
+          id: "n2",
+          text: "Live Kenya, Africa & Football feeds active.",
+          time: "Live",
+          unread: true
+        }
       ]
     };
 
@@ -1400,6 +1848,41 @@
     let hlsInstance = null;
     let searchQuery = "";
     let tickerIdx = 0;
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("install-pwa-btn").style.display = "inline-flex";
+    });
+
+    document.getElementById("install-pwa-btn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        showToast("Installing PULSE · GLOBAL app!");
+        document.getElementById("install-pwa-btn").style.display = "none";
+      }
+      deferredInstallPrompt = null;
+    });
+
+    function loadCustomFeeds() {
+      try {
+        customFeeds = JSON.parse(localStorage.getItem(CUSTOM_RSS_KEY) || "[]");
+      } catch {
+        customFeeds = [];
+      }
+    }
+
+    function saveCustomFeeds() {
+      try {
+        localStorage.setItem(CUSTOM_RSS_KEY, JSON.stringify(customFeeds));
+      } catch {}
+    }
 
     function loadAlertCfg() {
       try {
@@ -1417,15 +1900,12 @@
     async function sendDiscordAlert(title, message, linkUrl = "") {
       if (!alertCfg.discordWebhook) return false;
       try {
+        const desc = linkUrl ? `${message}\n\n[Open Official Link ↗](${linkUrl})` : message;
         const res = await fetch(alertCfg.discordWebhook, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            embeds: [{
-              title: `🔮 PULSE · GLOBAL — ${title}`,
-              description: linkUrl ? `${message}\n\n[Open Official Link ↗](${linkUrl})` : message,
-              color: 11032055
-            }]
+            embeds: [{ title: `🔮 PULSE · GLOBAL — ${title}`, description: desc, color: 11032055 }]
           })
         });
         return res.ok;
@@ -1437,15 +1917,13 @@
     async function sendTelegramAlert(title, message, linkUrl = "") {
       if (!alertCfg.tgToken || !alertCfg.tgChatId) return false;
       try {
-        const text = `🔮 <b>PULSE · GLOBAL</b>\n<b>${escapeHtml(title)}</b>\n${escapeHtml(message)}${linkUrl ? `\n\n🔗 ${linkUrl}` : ""}`;
-        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(alertCfg.tgToken)}/sendMessage`, {
+        const linkPart = linkUrl ? `\n\n🔗 ${linkUrl}` : "";
+        const text = `🔮 <b>PULSE · GLOBAL</b>\n<b>${escapeHtml(title)}</b>\n${escapeHtml(message)}${linkPart}`;
+        const url = `https://api.telegram.org/bot${encodeURIComponent(alertCfg.tgToken)}/sendMessage`;
+        const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: alertCfg.tgChatId,
-            text,
-            parse_mode: "HTML"
-          })
+          body: JSON.stringify({ chat_id: alertCfg.tgChatId, text, parse_mode: "HTML" })
         });
         return res.ok;
       } catch {
@@ -1469,8 +1947,10 @@
       const dropsToday = getAllItems().filter(
         it => state.tracked.includes(it.id) && it.date === todayStr
       );
-
-      if (dropsToday.length > 0 && (alertCfg.discordWebhook || (alertCfg.tgToken && alertCfg.tgChatId))) {
+      if (
+        dropsToday.length > 0 &&
+        (alertCfg.discordWebhook || (alertCfg.tgToken && alertCfg.tgChatId))
+      ) {
         alertCfg.lastAutoPingDate = todayStr;
         saveAlertCfg();
         const names = dropsToday.map(d => `• ${d.title}`).join("\n");
@@ -1494,7 +1974,10 @@
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
-        el.textContent = `${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+        const hStr = String(h).padStart(2, "0");
+        const mStr = String(m).padStart(2, "0");
+        const sStr = String(s).padStart(2, "0");
+        el.textContent = `${d}d ${hStr}h ${mStr}m ${sStr}s`;
       });
     }
     setInterval(updateClocks, 1000);
@@ -1513,6 +1996,7 @@
 
     async function initApp() {
       loadAlertCfg();
+      loadCustomFeeds();
       try {
         const res = await fetch("/api/state");
         const ct = res.headers.get("content-type") || "";
@@ -1563,7 +2047,11 @@
         await fetch("/api/prefs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ font: state.font, watchlist: state.watchlist, tracked: state.tracked })
+          body: JSON.stringify({
+            font: state.font,
+            watchlist: state.watchlist,
+            tracked: state.tracked
+          })
         });
       } catch {}
     }
@@ -1647,24 +2135,43 @@
         } catch {}
       } else {
         const feeds = [
-          { url: "https://blog.playstation.com/feed/", studio: "PlayStation", game: "PS5 Updates", site: "https://blog.playstation.com/" },
-          { url: "https://news.xbox.com/en-us/feed/", studio: "Xbox", game: "Xbox Wire", site: "https://news.xbox.com/" },
-          { url: "https://www.minecraft.net/en-us/feeds/community-content/rss", studio: "Mojang", game: "Minecraft", site: "https://www.minecraft.net/en-us/articles" }
+          {
+            url: "https://blog.playstation.com/feed/",
+            studio: "PlayStation",
+            game: "PS5 Updates",
+            site: "https://blog.playstation.com/"
+          },
+          {
+            url: "https://news.xbox.com/en-us/feed/",
+            studio: "Xbox",
+            game: "Xbox Wire",
+            site: "https://news.xbox.com/"
+          },
+          {
+            url: "https://www.minecraft.net/en-us/feeds/community-content/rss",
+            studio: "Mojang",
+            game: "Minecraft",
+            site: "https://www.minecraft.net/en-us/articles"
+          }
         ];
         const livePatches = [];
         await Promise.allSettled(feeds.map(async f => {
           try {
-            const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`;
+            const r = await fetch(apiUrl);
             if (!r.ok) return;
             const d = await r.json();
             (d.items || []).slice(0, 2).forEach((it, i) => {
               livePatches.push({
                 id: `gh-${f.studio}-${i}`,
-                studio: f.studio, game: f.game, tag: "PATCH",
+                studio: f.studio,
+                game: f.game,
+                tag: "PATCH",
                 date: (it.pubDate || "").slice(0, 10) || "Live",
                 title: it.title,
                 summary: (it.description || "").replace(/<[^>]+>/g, "").slice(0, 180),
-                url: it.link, officialSite: f.site
+                url: it.link,
+                officialSite: f.site
               });
             });
           } catch {}
@@ -1680,7 +2187,8 @@
       if (!state.gameUpdates.length) return;
       const u = state.gameUpdates[tickerIdx % state.gameUpdates.length];
       document.getElementById("ingame-ticker-text").innerHTML =
-        `<span class="studio-tag">[${escapeHtml(u.studio)} · ${escapeHtml(u.game)}]</span> ${escapeHtml(u.title)} (${u.date})`;
+        `<span class="studio-tag">[${escapeHtml(u.studio)} · ${escapeHtml(u.game)}]</span> ` +
+        `${escapeHtml(u.title)} (${u.date})`;
       document.getElementById("ingame-official-link").href = u.url || u.officialSite;
     }
 
@@ -1704,32 +2212,79 @@
         } catch {}
       }
 
-      const rssFeeds = [
-        { url: "https://www.capitalfm.co.ke/news/feed/", cat: "Business", reg: "Africa & Kenya", src: "Capital FM Kenya" },
-        { url: "https://www.kbc.co.ke/feed/", cat: "Politics", reg: "Africa & Kenya", src: "KBC Digital" },
-        { url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", cat: "Politics", reg: "Africa & Kenya", src: "BBC Africa" },
-        { url: "https://techcabal.com/feed/", cat: "Tech", reg: "Africa & Kenya", src: "TechCabal" },
-        { url: "https://disruptafrica.com/feed/", cat: "Business", reg: "Africa & Kenya", src: "Disrupt Africa" },
-        { url: "https://feeds.bbci.co.uk/sport/football/rss.xml", cat: "Sports", reg: "Global", src: "BBC Football" },
-        { url: "https://feeds.bbci.co.uk/news/world/rss.xml", cat: "Politics", reg: "Global", src: "BBC World" },
-        { url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", cat: "Culture", reg: "Global", src: "BBC Arts" }
+      const defaultFeeds = [
+        {
+          url: "https://www.capitalfm.co.ke/news/feed/",
+          cat: "Business",
+          reg: "Africa & Kenya",
+          src: "Capital FM Kenya"
+        },
+        {
+          url: "https://www.kbc.co.ke/feed/",
+          cat: "Politics",
+          reg: "Africa & Kenya",
+          src: "KBC Digital"
+        },
+        {
+          url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+          cat: "Politics",
+          reg: "Africa & Kenya",
+          src: "BBC Africa"
+        },
+        {
+          url: "https://techcabal.com/feed/",
+          cat: "Tech",
+          reg: "Africa & Kenya",
+          src: "TechCabal"
+        },
+        {
+          url: "https://disruptafrica.com/feed/",
+          cat: "Business",
+          reg: "Africa & Kenya",
+          src: "Disrupt Africa"
+        },
+        {
+          url: "https://feeds.bbci.co.uk/sport/football/rss.xml",
+          cat: "Sports",
+          reg: "Global",
+          src: "BBC Football"
+        },
+        {
+          url: "https://feeds.bbci.co.uk/news/world/rss.xml",
+          cat: "Politics",
+          reg: "Global",
+          src: "BBC World"
+        },
+        {
+          url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+          cat: "Culture",
+          reg: "Global",
+          src: "BBC Arts"
+        }
       ];
 
-      await Promise.allSettled(rssFeeds.map(async f => {
+      const allFeeds = [...customFeeds, ...defaultFeeds];
+
+      await Promise.allSettled(allFeeds.map(async f => {
         try {
-          const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`;
+          const r = await fetch(apiUrl);
           if (!r.ok) return;
           const d = await r.json();
           (d.items || []).slice(0, 3).forEach((it, i) => {
             if (!it.title) return;
+            const cleanDesc = (it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 175);
             items.push({
               id: `rss-${f.src}-${i}-${it.title.slice(0, 10)}`,
-              title: it.title, category: f.cat, region: f.reg,
+              title: it.title,
+              category: f.cat,
+              region: f.reg,
               date: (it.pubDate || "").slice(0, 10) || "Live",
               source: f.src,
-              desc: (it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 175) || `Live report from ${f.src}.`,
+              desc: cleanDesc || `Live report from ${f.src}.`,
               image: it.enclosure?.link || it.thumbnail || "",
-              url: it.link, isLiveApi: true
+              url: it.link,
+              isLiveApi: true
             });
           });
         } catch {}
@@ -1739,11 +2294,20 @@
         const res = await fetch("https://api.spaceflightnewsapi.net/v4/articles/?limit=3");
         if (res.ok) {
           const d = await res.json();
-          (d.results || []).forEach(art => items.push({
-            id: "snapi-" + art.id, title: art.title, category: "Tech", region: "Global",
-            date: (art.published_at || "").slice(0, 10) || "Live", source: art.news_site || "Spaceflight",
-            desc: art.summary || "Live space & tech update.", image: art.image_url || "", url: art.url, isLiveApi: true
-          }));
+          (d.results || []).forEach(art => {
+            items.push({
+              id: "snapi-" + art.id,
+              title: art.title,
+              category: "Tech",
+              region: "Global",
+              date: (art.published_at || "").slice(0, 10) || "Live",
+              source: art.news_site || "Spaceflight",
+              desc: art.summary || "Live space & tech update.",
+              image: art.image_url || "",
+              url: art.url,
+              isLiveApi: true
+            });
+          });
         }
       } catch {}
 
@@ -1751,14 +2315,24 @@
         const idsRes = await fetch("https://hacker-news.firebaseio.com/v0/topstories.json");
         if (idsRes.ok) {
           const ids = (await idsRes.json()).slice(0, 3);
-          const stories = await Promise.all(ids.map(id => fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r => r.json())));
+          const stories = await Promise.all(
+            ids.map(id => fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r => r.json()))
+          );
           stories.forEach(st => {
-            if (st?.title) items.push({
-              id: "hn-" + st.id, title: st.title, category: "Business", region: "Global",
-              date: new Date((st.time || Date.now() / 1000) * 1000).toISOString().slice(0, 10),
-              source: "Hacker News", desc: `Score: ${st.score || 0} · Live international tech & startup news.`,
-              image: state.wikiImages["bus-1"] || "", url: st.url || `https://news.ycombinator.com/item?id=${st.id}`, isLiveApi: true
-            });
+            if (st?.title) {
+              items.push({
+                id: "hn-" + st.id,
+                title: st.title,
+                category: "Business",
+                region: "Global",
+                date: new Date((st.time || Date.now() / 1000) * 1000).toISOString().slice(0, 10),
+                source: "Hacker News",
+                desc: `Score: ${st.score || 0} · Live international tech & startup news.`,
+                image: state.wikiImages["bus-1"] || "",
+                url: st.url || `https://news.ycombinator.com/item?id=${st.id}`,
+                isLiveApi: true
+              });
+            }
           });
         }
       } catch {}
@@ -1776,8 +2350,8 @@
         renderCategories();
         renderFeed();
         if (showNotice) {
-          addNotification(`Synced ${items.length} live Kenya, Africa, Football & World stories.`);
-          showToast(`Synced ${items.length} live Kenya & Global stories!`);
+          addNotification(`Synced ${items.length} live Kenya, Custom RSS, Football & World stories.`);
+          showToast(`Synced ${items.length} live stories!`);
         }
       }
 
@@ -1794,6 +2368,68 @@
       loadLiveNews(false);
     }, 300000);
 
+    // Custom RSS Feeds Modal Handlers
+    document.getElementById("open-feeds-btn").addEventListener("click", () => {
+      renderCustomFeedsList();
+      document.getElementById("feeds-modal").classList.add("open");
+    });
+
+    function closeFeedsModal() {
+      document.getElementById("feeds-modal").classList.remove("open");
+    }
+
+    function renderCustomFeedsList() {
+      const box = document.getElementById("custom-feeds-list");
+      if (customFeeds.length === 0) {
+        box.innerHTML = `<p style="font-size:0.72rem; color:var(--text-dim);">No custom feeds added yet.</p>`;
+        return;
+      }
+      box.innerHTML = customFeeds.map((f, idx) => `
+        <div class="rss-saved-row">
+          <div>
+            <strong>${escapeHtml(f.src)}</strong>
+            <span style="color:var(--text-dim);">(${f.cat} · ${f.reg})</span>
+            <div style="font-size:0.64rem; color:var(--text-muted); max-width:290px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              ${escapeHtml(f.url)}
+            </div>
+          </div>
+          <button class="icon-btn" onclick="removeCustomFeed(${idx})">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function removeCustomFeed(idx) {
+      customFeeds.splice(idx, 1);
+      saveCustomFeeds();
+      renderCustomFeedsList();
+      loadLiveNews(false);
+      showToast("Removed custom feed.");
+    }
+
+    function quickAddRss(src, url, cat, reg) {
+      if (customFeeds.some(f => f.url === url)) return showToast(`${src} is already added.`);
+      customFeeds.unshift({ src, url, cat, reg });
+      saveCustomFeeds();
+      renderCustomFeedsList();
+      loadLiveNews(true);
+      showToast(`Added ${src} & syncing!`);
+    }
+
+    document.getElementById("add-rss-btn").addEventListener("click", () => {
+      const src = document.getElementById("rss-name-input").value.trim();
+      const url = document.getElementById("rss-url-input").value.trim();
+      const cat = document.getElementById("rss-cat-input").value;
+      const reg = document.getElementById("rss-reg-input").value;
+      if (!src || !url) return showToast("Enter both a Source Name and RSS URL.");
+      customFeeds.unshift({ src, url, cat, reg });
+      saveCustomFeeds();
+      document.getElementById("rss-name-input").value = "";
+      document.getElementById("rss-url-input").value = "";
+      renderCustomFeedsList();
+      loadLiveNews(true);
+      showToast(`Added "${src}" feed!`);
+    });
+
     async function hydrateWikiImages() {
       const pending = SEED_ITEMS.filter(item => item.wiki && !state.wikiImages[item.id]);
       if (pending.length === 0) {
@@ -1804,7 +2440,8 @@
       await Promise.allSettled(
         pending.map(async item => {
           try {
-            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wiki)}`);
+            const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wiki)}`;
+            const res = await fetch(url);
             if (!res.ok) return;
             const data = await res.json();
             const imgUrl = data.thumbnail?.source || data.originalimage?.source;
@@ -1813,24 +2450,36 @@
         })
       );
 
-      try { localStorage.setItem("pulse_wiki_cache", JSON.stringify(state.wikiImages)); } catch {}
+      try {
+        localStorage.setItem("pulse_wiki_cache", JSON.stringify(state.wikiImages));
+      } catch {}
       updateHeroImage();
       renderFeed();
     }
 
     function updateHeroImage() {
       const heroImg = document.getElementById("hero-bg-img");
-      heroImg.src = state.wikiImages["mov-1"] || state.wikiImages["evt-7"] || "https://i.ytimg.com/vi/UfNu7pcR0e8/hqdefault.jpg";
+      heroImg.src =
+        state.wikiImages["mov-1"] ||
+        state.wikiImages["evt-7"] ||
+        "https://i.ytimg.com/vi/UfNu7pcR0e8/hqdefault.jpg";
     }
 
     function cleanupPlayers() {
-      if (hlsInstance) { try { hlsInstance.destroy(); } catch {} hlsInstance = null; }
+      if (hlsInstance) {
+        try { hlsInstance.destroy(); } catch {}
+        hlsInstance = null;
+      }
       document.getElementById("inline-player-container").innerHTML = "";
       document.getElementById("modal-player-container").innerHTML = "";
     }
 
     function updateModeLabels() {
-      const map = { auto: "Source: Auto MP4", dailymotion: "Source: Dailymotion", youtube: "Source: YouTube" };
+      const map = {
+        auto: "Source: Auto MP4",
+        dailymotion: "Source: Dailymotion",
+        youtube: "Source: YouTube"
+      };
       document.getElementById("inline-mode-btn").textContent = map[playerMode];
       document.getElementById("modal-mode-btn").textContent = map[playerMode];
     }
@@ -1846,14 +2495,27 @@
     async function mountVideoPlayer(slot, item, autoplay = true) {
       cleanupPlayers();
       updateModeLabels();
-      const container = document.getElementById(slot === "inline" ? "inline-player-container" : "modal-player-container");
+      const boxId = slot === "inline" ? "inline-player-container" : "modal-player-container";
+      const container = document.getElementById(boxId);
+      const ap = autoplay ? 1 : 0;
 
       if (playerMode === "youtube") {
-        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerId}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        const ytSrc = `https://www.youtube.com/embed/${item.trailerId}?autoplay=${ap}&rel=0&playsinline=1`;
+        container.innerHTML = `
+          <iframe
+            src="${ytSrc}"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>`;
         return;
       }
 
-      container.innerHTML = `<div style="color:#d8b4fe; font-size:0.82rem;">Loading stream for ${escapeHtml(item.title)}...</div>`;
+      container.innerHTML = `
+        <div style="color:#d8b4fe; font-size:0.82rem;">
+          Loading stream for ${escapeHtml(item.title)}...
+        </div>`;
+
       let data = { streamUrl: "", streamType: "", dailymotionId: "" };
       if (hasBackend) {
         try {
@@ -1865,18 +2527,35 @@
 
       if (!data.dailymotionId) {
         try {
-          const dmRes = await fetch(`https://api.dailymotion.com/videos?search=${encodeURIComponent((item.searchQuery || item.title) + " official trailer")}&fields=id&limit=1`);
+          const dmQ = encodeURIComponent((item.searchQuery || item.title) + " official trailer");
+          const dmRes = await fetch(`https://api.dailymotion.com/videos?search=${dmQ}&fields=id&limit=1`);
           if (dmRes.ok) data.dailymotionId = (await dmRes.json())?.list?.[0]?.id || "";
         } catch {}
       }
 
+      const poster = `https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg`;
+
       if (playerMode === "auto" && data.streamUrl) {
         if (data.streamType === "mp4") {
-          container.innerHTML = `<video controls ${autoplay ? "autoplay" : ""} playsinline src="${escapeHtml(data.streamUrl)}" poster="https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg"></video>`;
+          container.innerHTML = `
+            <video
+              controls
+              ${autoplay ? "autoplay" : ""}
+              playsinline
+              src="${escapeHtml(data.streamUrl)}"
+              poster="${poster}">
+            </video>`;
           return;
         }
         if (data.streamType === "hls") {
-          container.innerHTML = `<video id="hls-video-${slot}" controls ${autoplay ? "autoplay" : ""} playsinline poster="https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg"></video>`;
+          container.innerHTML = `
+            <video
+              id="hls-video-${slot}"
+              controls
+              ${autoplay ? "autoplay" : ""}
+              playsinline
+              poster="${poster}">
+            </video>`;
           const video = document.getElementById(`hls-video-${slot}`);
           if (window.Hls && Hls.isSupported()) {
             hlsInstance = new Hls();
@@ -1890,16 +2569,28 @@
       }
 
       if (data.dailymotionId) {
-        container.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${data.dailymotionId}?autoplay=${autoplay ? 1 : 0}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        container.innerHTML = `
+          <iframe
+            src="https://www.dailymotion.com/embed/video/${data.dailymotionId}?autoplay=${ap}"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>`;
         return;
       }
 
-      container.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerId}?autoplay=${autoplay ? 1 : 0}&rel=0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      container.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${item.trailerId}?autoplay=${ap}&rel=0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>`;
     }
 
     function switchView(viewName) {
       activeView = viewName;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
 
       const hero = document.getElementById("hero-spotlight");
       const theater = document.getElementById("theater-box");
@@ -1933,23 +2624,34 @@
       const container = document.getElementById("toolbar-pills");
       if (activeView === "trailers") {
         container.innerHTML = `
-          <button class="pill-filter ${trailerFilter === "ALL" ? "active" : ""}" onclick="setTrailerFilter('ALL')">🎬🎮 All Trailers</button>
-          <button class="pill-filter ${trailerFilter === "Movies" ? "active" : ""}" onclick="setTrailerFilter('Movies')">🎬 Movies</button>
-          <button class="pill-filter ${trailerFilter === "Gaming" ? "active" : ""}" onclick="setTrailerFilter('Gaming')">🎮 Games</button>
+          <button
+            class="pill-filter ${trailerFilter === "ALL" ? "active" : ""}"
+            onclick="setTrailerFilter('ALL')"
+          >🎬🎮 All Trailers</button>
+          <button
+            class="pill-filter ${trailerFilter === "Movies" ? "active" : ""}"
+            onclick="setTrailerFilter('Movies')"
+          >🎬 Movies</button>
+          <button
+            class="pill-filter ${trailerFilter === "Gaming" ? "active" : ""}"
+            onclick="setTrailerFilter('Gaming')"
+          >🎮 Games</button>
         `;
       } else if (activeView === "patches") {
         const studios = ["ALL", "EA", "KONAMI", "Valve", "GGG", "Krafton", "NetEase", "Mojang", "PlayStation", "Xbox"];
         container.innerHTML = studios.map(s => `
-          <button class="pill-filter ${studioFilter === s ? "active" : ""}" onclick="setStudioFilter('${s}')">
-            ${s === "ALL" ? "🎮 All Studios" : s}
-          </button>
+          <button
+            class="pill-filter ${studioFilter === s ? "active" : ""}"
+            onclick="setStudioFilter('${s}')"
+          >${s === "ALL" ? "🎮 All Studios" : s}</button>
         `).join("");
       } else {
         const regions = ["ALL", "Africa & Kenya", "Global", "North America", "Europe", "Asia-Pacific"];
         container.innerHTML = regions.map(r => `
-          <button class="pill-filter ${activeRegion === r ? "active" : ""}" onclick="setRegionFilter('${r}')">
-            ${r === "ALL" ? "🌍 All Regions" : (r === "Africa & Kenya" ? "🇰🇪 Africa & Kenya" : r)}
-          </button>
+          <button
+            class="pill-filter ${activeRegion === r ? "active" : ""}"
+            onclick="setRegionFilter('${r}')"
+          >${r === "ALL" ? "🌍 All Regions" : (r === "Africa & Kenya" ? "🇰🇪 Africa & Kenya" : r)}</button>
         `).join("");
       }
     }
@@ -1958,7 +2660,9 @@
     function setStudioFilter(val) { studioFilter = val; renderToolbar(); renderFeed(); }
     function setRegionFilter(val) {
       activeRegion = val;
-      if (activeView === "patches" || activeView === "calendar" || activeView === "trailers") switchView("all");
+      if (activeView === "patches" || activeView === "calendar" || activeView === "trailers") {
+        switchView("all");
+      }
       renderToolbar();
       renderFeed();
     }
@@ -2001,7 +2705,10 @@
       }
 
       if (searchQuery) {
-        items = items.filter(i => `${i.title} ${i.desc} ${i.category} ${i.source} ${i.region}`.toLowerCase().includes(searchQuery));
+        items = items.filter(i => {
+          const hay = `${i.title} ${i.desc} ${i.category} ${i.source} ${i.region}`.toLowerCase();
+          return hay.includes(searchQuery);
+        });
       }
 
       document.getElementById("result-count").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
@@ -2009,7 +2716,10 @@
 
       const grid = document.getElementById("feed-grid");
       if (items.length === 0) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">No releases or events match your current filter.</div>`;
+        grid.innerHTML = `
+          <div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">
+            No releases or events match your current filter.
+          </div>`;
         return;
       }
 
@@ -2018,20 +2728,34 @@
         const isTracked = state.tracked.includes(item.id);
         const isSaved = state.watchlist.includes(item.id);
         const ytThumb = item.trailerId ? `https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg` : "";
-        const coverUrl = activeView === "trailers" ? (ytThumb || item.image || state.wikiImages[item.id] || "") : (item.image || state.wikiImages[item.id] || ytThumb || "");
+        const coverUrl = activeView === "trailers"
+          ? (ytThumb || item.image || state.wikiImages[item.id] || "")
+          : (item.image || state.wikiImages[item.id] || ytThumb || "");
         const icon = CAT_ICONS[item.category] || "🌐";
 
         return `
           <article class="release-card">
             <div class="card-media">
               <div class="card-fallback-art art-${item.category}">${icon}</div>
-              ${coverUrl ? `<img class="card-cover-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+              ${coverUrl ? `
+                <img
+                  class="card-cover-img"
+                  src="${escapeHtml(coverUrl)}"
+                  alt="${escapeHtml(item.title)}"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />` : ""}
               <div class="card-media-gradient"></div>
               <div class="card-top-overlay">
                 <span class="cat-tag cat-${item.category}">${item.category}</span>
                 <span class="countdown-pill ${cd.cls}">${cd.text}</span>
               </div>
-              ${item.trailerId ? `<button class="play-overlay-btn" title="Watch Trailer" onclick="handlePlayTrailer('${item.id}')">▶</button>` : ""}
+              ${item.trailerId ? `
+                <button
+                  class="play-overlay-btn"
+                  title="Watch Trailer"
+                  onclick="handlePlayTrailer('${item.id}')"
+                >▶</button>` : ""}
             </div>
 
             <div class="card-body">
@@ -2044,337 +2768,36 @@
                 <a class="ticket-cta" href="${escapeHtml(item.ticketUrl)}" target="_blank" rel="noopener">
                   <span>${escapeHtml(item.ticketLabel || "🎟️ Get Tickets / Register")}</span>
                   <span>Open ↗</span>
-                </a>
-              ` : ""}
+                </a>` : ""}
 
               <div class="card-meta">
                 <span>${item.source} · ${item.date}</span>
                 <div class="card-actions">
-                  ${item.trailerId ? `<button class="icon-btn trailer-pill" onclick="handlePlayTrailer('${item.id}')">▶ Trailer</button>` : ""}
-                  ${item.url ? `<a class="icon-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}
-                  <button class="icon-btn ${isTracked ? "tracked" : ""}" onclick="toggleTrack('${item.id}')">🔔</button>
-                  <button class="icon-btn ${isSaved ? "saved" : ""}" onclick="toggleWatchlist('${item.id}')">${isSaved ? "★" : "☆"}</button>
+                  ${item.trailerId ? `
+                    <button
+                      class="icon-btn trailer-pill"
+                      onclick="handlePlayTrailer('${item.id}')"
+                    >▶ Trailer</button>` : ""}
+                  ${item.url ? `
+                    <a class="icon-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+                      Source ↗
+                    </a>` : ""}
+                  <button
+                    class="icon-btn ${isTracked ? "tracked" : ""}"
+                    onclick="toggleTrack('${item.id}')"
+                  >🔔</button>
+                  <button
+                    class="icon-btn ${isSaved ? "saved" : ""}"
+                    onclick="toggleWatchlist('${item.id}')"
+                  >${isSaved ? "★" : "☆"}</button>
                 </div>
               </div>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
     }
 
     function renderGamePatches() {
       let list = state.gameUpdates;
       if (studioFilter !== "ALL") list = list.filter(u => u.studio === studioFilter);
-      if (searchQuery) {
-        list = list.filter(u => `${u.studio} ${u.game} ${u.title} ${u.summary}`.toLowerCase().includes(searchQuery));
-      }
-
-      document.getElementById("result-count").textContent = `${list.length} official patch/event updates`;
-      const grid = document.getElementById("feed-grid");
-
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">No patches match that studio filter.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(u => `
-        <article class="patch-card">
-          <div>
-            <div class="patch-top">
-              <span class="studio-pill">${escapeHtml(u.studio)} · ${escapeHtml(u.game)}</span>
-              <span class="countdown-pill ${u.tag === "EVENT" ? "cd-today" : "cd-out"}">${u.tag}</span>
-            </div>
-            <h2 class="card-title" style="margin-top:0.5rem;">${escapeHtml(u.title)}</h2>
-            <p class="card-desc" style="-webkit-line-clamp:3;">${escapeHtml(u.summary)}</p>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.5rem; gap:0.4rem; flex-wrap:wrap;">
-            <span style="font-size:0.66rem; color:var(--text-dim);">${u.date}</span>
-            <div style="display:flex; gap:0.3rem;">
-              <a class="icon-btn ticket-pill" href="${escapeHtml(u.url)}" target="_blank" rel="noopener">Official Notes ↗</a>
-              <a class="icon-btn" href="${escapeHtml(u.officialSite)}" target="_blank" rel="noopener">Studio Site ↗</a>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderCalendar() {
-      const items = getAllItems()
-        .filter(i => !i.isLiveApi && /^\d{4}-\d{2}-\d{2}$/.test(i.date))
-        .sort((a, b) => new Date(a.date) - new Date(b.date));
-
-      document.getElementById("result-count").textContent = `${items.length} scheduled dates`;
-
-      const groups = {};
-      items.forEach(item => {
-        const dt = new Date(item.date + "T00:00:00");
-        const label = dt.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-        if (!groups[label]) groups[label] = [];
-        groups[label].push(item);
-      });
-
-      document.getElementById("calendar-view").innerHTML = Object.entries(groups).map(([month, list]) => `
-        <div class="calendar-month">
-          <h3>📅 ${month}</h3>
-          ${list.map(it => {
-            const cd = getCountdownInfo(it.date);
-            return `
-              <div class="cal-row">
-                <div>
-                  <span class="cat-tag cat-${it.category}" style="margin-right:6px;">${it.category}</span>
-                  <strong style="font-weight:500;">${escapeHtml(it.title)}</strong>
-                  <span style="color:var(--text-dim); font-size:0.7rem; margin-left:6px;">(${it.date})</span>
-                </div>
-                <div style="display:flex; gap:0.4rem; align-items:center;">
-                  ${it.ticketUrl ? `<a class="icon-btn ticket-pill" href="${escapeHtml(it.ticketUrl)}" target="_blank" rel="noopener">🎟️ Tickets ↗</a>` : ""}
-                  <span class="countdown-pill ${cd.cls}" ${cd.diffDays > 0 ? `data-live-cd="${it.date}"` : ""}>${cd.text}</span>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
-      updateClocks();
-    }
-
-    function handlePlayTrailer(itemId) {
-      if (activeView === "trailers") {
-        playTrailerInTheater(itemId, true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        openTrailerModal(itemId);
-      }
-    }
-
-    function playTrailerInTheater(itemId, autoplay = true) {
-      const item = getAllItems().find(i => i.id === itemId);
-      if (!item || !item.trailerId) return;
-      currentPlayingItemId = itemId;
-      document.getElementById("theater-title").textContent = `${item.title} — Trailer`;
-      document.getElementById("theater-sub").textContent = `${item.category} · ${item.source} · Release: ${item.date}`;
-      document.getElementById("theater-yt-link").href = `https://www.youtube.com/watch?v=${item.trailerId}`;
-      mountVideoPlayer("inline", item, autoplay);
-    }
-
-    function openTrailerModal(itemId) {
-      const item = getAllItems().find(i => i.id === itemId);
-      if (!item || !item.trailerId) return;
-      currentPlayingItemId = itemId;
-      document.getElementById("modal-trailer-title").textContent = `${item.title} — Trailer`;
-      document.getElementById("modal-trailer-sub").textContent = `${item.category} · ${item.source} · Release: ${item.date}`;
-      document.getElementById("modal-trailer-yt").href = `https://www.youtube.com/watch?v=${item.trailerId}`;
-      document.getElementById("trailer-modal").classList.add("open");
-      mountVideoPlayer("modal", item, true);
-    }
-
-    function closeTrailerModal() {
-      cleanupPlayers();
-      document.getElementById("trailer-modal").classList.remove("open");
-    }
-
-    function renderRightSidebar() {
-      const nList = document.getElementById("notif-list");
-      document.getElementById("notif-badge").textContent = state.notifications.length;
-
-      if (state.notifications.length === 0) {
-        nList.innerHTML = `<p style="font-size:0.72rem; color:var(--text-dim);">No notifications yet.</p>`;
-      } else {
-        nList.innerHTML = state.notifications.map(n => `
-          <div class="notif-item ${n.unread ? "unread" : ""}">
-            <div>${escapeHtml(n.text)}</div>
-            <div class="notif-time">${escapeHtml(n.time)}</div>
-          </div>
-        `).join("");
-      }
-
-      const upcoming = getAllItems()
-        .filter(i => !i.isLiveApi && getCountdownInfo(i.date).diffDays >= 0)
-        .sort((a, b) => new Date(a.date) - new Date(b.date))
-        .slice(0, 6);
-
-      document.getElementById("upcoming-radar").innerHTML = upcoming.map(u => {
-        const cd = getCountdownInfo(u.date);
-        return `
-          <div class="radar-row">
-            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(u.title)}</span>
-            <span class="countdown-pill ${cd.cls}" style="flex-shrink:0;" ${cd.diffDays > 0 ? `data-live-cd="${u.date}"` : ""}>${cd.text}</span>
-          </div>
-        `;
-      }).join("");
-      updateClocks();
-    }
-
-    function toggleTrack(id) {
-      const item = getAllItems().find(i => i.id === id);
-      if (!item) return;
-
-      if (state.tracked.includes(id)) {
-        state.tracked = state.tracked.filter(x => x !== id);
-        showToast("Removed release alert.");
-      } else {
-        state.tracked.push(id);
-        addNotification(`Tracking "${item.title}" (${item.date}).`);
-        showToast(`Alerts enabled for ${item.title}`);
-        dispatchAllAlerts("Tracking Enabled", `${item.title} (${item.date}) — ${item.desc}`, item.ticketUrl || item.url || "");
-      }
-      savePrefs();
-      renderFeed();
-    }
-
-    function toggleWatchlist(id) {
-      if (state.watchlist.includes(id)) {
-        state.watchlist = state.watchlist.filter(x => x !== id);
-        showToast("Removed from Watchlist.");
-      } else {
-        state.watchlist.push(id);
-        showToast("Saved to Watchlist!");
-      }
-      savePrefs();
-      renderFeed();
-    }
-
-    function fireBrowserPush(title, body) {
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification(title, { body });
-      }
-    }
-
-    // Alert Settings Modal Handlers
-    document.getElementById("open-alert-cfg-btn").addEventListener("click", () => {
-      document.getElementById("discord-webhook-input").value = alertCfg.discordWebhook;
-      document.getElementById("tg-token-input").value = alertCfg.tgToken;
-      document.getElementById("tg-chat-input").value = alertCfg.tgChatId;
-      document.getElementById("auto-today-chk").checked = alertCfg.autoToday;
-      document.getElementById("alert-cfg-modal").classList.add("open");
-    });
-
-    function closeAlertCfgModal() {
-      document.getElementById("alert-cfg-modal").classList.remove("open");
-    }
-
-    document.getElementById("save-alert-cfg-btn").addEventListener("click", () => {
-      alertCfg.discordWebhook = document.getElementById("discord-webhook-input").value.trim();
-      alertCfg.tgToken = document.getElementById("tg-token-input").value.trim();
-      alertCfg.tgChatId = document.getElementById("tg-chat-input").value.trim();
-      alertCfg.autoToday = document.getElementById("auto-today-chk").checked;
-      saveAlertCfg();
-      closeAlertCfgModal();
-      showToast("Phone & Chat alert settings saved!");
-    });
-
-    document.getElementById("test-discord-btn").addEventListener("click", async () => {
-      alertCfg.discordWebhook = document.getElementById("discord-webhook-input").value.trim();
-      if (!alertCfg.discordWebhook) return showToast("Paste a Discord Webhook URL first.");
-      saveAlertCfg();
-      const ok = await sendDiscordAlert("Test Drop Alert", "Your PULSE · GLOBAL Discord notifications are live!", window.location.href);
-      showToast(ok ? "Discord test sent! Check your Discord channel." : "Discord webhook failed—check the URL.");
-    });
-
-    document.getElementById("test-tg-btn").addEventListener("click", async () => {
-      alertCfg.tgToken = document.getElementById("tg-token-input").value.trim();
-      alertCfg.tgChatId = document.getElementById("tg-chat-input").value.trim();
-      if (!alertCfg.tgToken || !alertCfg.tgChatId) return showToast("Enter both Bot Token and Chat ID.");
-      saveAlertCfg();
-      const ok = await sendTelegramAlert("Test Drop Alert", "Your PULSE · GLOBAL Telegram alerts are live!", window.location.href);
-      showToast(ok ? "Telegram test sent! Check your phone." : "Telegram failed—verify Bot Token & Chat ID.");
-    });
-
-    document.getElementById("enable-push-btn").addEventListener("click", async () => {
-      if (!("Notification" in window)) return showToast("Browser notifications not supported.");
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        showToast("Browser push enabled!");
-        fireBrowserPush("PULSE GLOBAL", "Live release, game patch & event alerts active!");
-      } else {
-        showToast("Notification permission denied.");
-      }
-    });
-
-    document.getElementById("test-alert-btn").addEventListener("click", () => {
-      addNotification("Test Alert: Phone, Discord, Telegram & Radar monitors active.");
-      dispatchAllAlerts("Test Alert", "PULSE · GLOBAL drop & event alerts are active!", window.location.href);
-      showToast("Alert dispatched to active channels!");
-    });
-
-    document.getElementById("clear-notifs-btn").addEventListener("click", async () => {
-      state.notifications = [];
-      saveToLocalStorage();
-      renderRightSidebar();
-      if (hasBackend) {
-        try {
-          await fetch("/api/notifications", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "clear" })
-          });
-        } catch {}
-      }
-    });
-
-    document.getElementById("open-add-btn").addEventListener("click", () => {
-      document.getElementById("new-date").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("add-modal").classList.add("open");
-    });
-
-    function closeAddModal() { document.getElementById("add-modal").classList.remove("open"); }
-
-    document.getElementById("save-custom-btn").addEventListener("click", async () => {
-      const title = document.getElementById("new-title").value.trim();
-      const cat = document.getElementById("new-cat").value;
-      const region = document.getElementById("new-region").value;
-      const date = document.getElementById("new-date").value;
-      const ticketUrl = document.getElementById("new-ticket").value.trim();
-      const trailerId = extractYouTubeId(document.getElementById("new-trailer").value);
-      const image = document.getElementById("new-img").value.trim();
-      const desc = document.getElementById("new-desc").value.trim();
-
-      if (!title || !date) return showToast("Please enter both a title and date.");
-
-      const newItem = {
-        id: "custom-" + Date.now(),
-        title, category: cat, region, date,
-        ticketUrl, ticketLabel: ticketUrl ? "🎟️ Tickets / Register" : "",
-        trailerId, image, source: "Custom Tracker",
-        desc: desc || "User-tracked international release / event.", url: ""
-      };
-
-      state.customItems.unshift(newItem);
-      state.tracked.push(newItem.id);
-      if (hasBackend) {
-        try {
-          await fetch("/api/custom-item", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ item: newItem })
-          });
-        } catch {}
-      }
-      savePrefs();
-      addNotification(`Tracked "${title}" (${date}).`);
-      dispatchAllAlerts("New Custom Tracker", `${title} (${date})`, ticketUrl || "");
-
-      document.getElementById("new-title").value = "";
-      document.getElementById("new-ticket").value = "";
-      document.getElementById("new-trailer").value = "";
-      document.getElementById("new-img").value = "";
-      document.getElementById("new-desc").value = "";
-      closeAddModal();
-      renderCategories();
-      renderFeed();
-      renderRightSidebar();
-      showToast("Saved & tracked!");
-    });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    document.getElementById("search-input").addEventListener("input", e => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderFeed();
-    });
-
-    initApp();
-  </script>
-</body>
-</html>
+      if (searchQuery

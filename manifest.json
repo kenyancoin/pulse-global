@@ -1,0 +1,18 @@
+{
+  "name": "PULSE · GLOBAL Radar",
+  "short_name": "PULSE 254",
+  "description": "Global Releases, Kenya & Africa News, Official Game Patches, Trailers & Ticket Alerts",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07040e",
+  "theme_color": "#07040e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
