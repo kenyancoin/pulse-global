@@ -787,7 +787,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
@@ -802,7 +802,7 @@
       align-items: center;
     }
     .close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.35rem; cursor: pointer; }
-    .modal-body { padding: 1.1rem; max-height: 80vh; overflow-y: auto; }
+    .modal-body { padding: 1.1rem; max-height: 82vh; overflow-y: auto; }
 
     .form-group {
       display: flex;
@@ -819,6 +819,26 @@
       color: #fff;
       border-radius: 8px;
       font-size: 0.78rem;
+    }
+
+    .cfg-section {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin-bottom: 0.85rem;
+      background: rgba(6, 3, 14, 0.35);
+    }
+    .cfg-section h4 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: #e9d5ff;
+      margin-bottom: 0.35rem;
+    }
+    .cfg-hint {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-bottom: 0.55rem;
+      line-height: 1.4;
     }
 
     .toast {
@@ -886,9 +906,9 @@
       </select>
       <button class="btn btn-primary" id="sync-live-btn">⚡ Sync All Live</button>
       <button class="btn btn-emerald" id="open-add-btn">+ Track</button>
-      <button class="btn btn-outline" id="enable-push-btn">🔔 Alerts</button>
-      <button class="btn btn-outline" id="test-alert-btn">
-        <span class="badge-dot" id="notif-badge">0</span>
+      <button class="btn btn-outline" id="open-alert-cfg-btn">📡 Phone Alerts</button>
+      <button class="btn btn-outline" id="test-alert-btn" title="Send Test Alert">
+        🔔 <span class="badge-dot" id="notif-badge">0</span>
       </button>
     </div>
   </header>
@@ -928,7 +948,7 @@
           <div>
             <span class="hero-eyebrow">KENYA & GLOBAL RADAR · EAT (UTC+3)</span>
             <h1>Live Releases, Kenya & Africa News, Patches & Tickets</h1>
-            <p>Now streaming live feeds from <strong>Capital FM Kenya, KBC, BBC Africa, TechCabal, Disrupt Africa & BBC Football</strong> alongside official EA/KONAMI updates.</p>
+            <p>Streaming <strong>Capital FM, KBC, BBC Africa, TechCabal & BBC Football</strong> with instant <strong>Telegram & Discord</strong> phone alerts.</p>
           </div>
           <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
             <div class="eat-clock" id="eat-clock">EAT --:--:--</div>
@@ -978,6 +998,51 @@
         <div id="upcoming-radar"></div>
       </div>
     </aside>
+  </div>
+
+  <!-- Phone & Chat Alerts Setup Modal (Update #2) -->
+  <div class="modal-overlay" id="alert-cfg-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📡 Phone & Chat Drop Alerts</h3>
+        <button class="close-btn" onclick="closeAlertCfgModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="cfg-section">
+          <h4>1. Browser Push Notifications</h4>
+          <p class="cfg-hint">Receive native popups on this device when tracked drops occur.</p>
+          <button class="btn btn-outline" id="enable-push-btn">🔔 Enable Browser Push</button>
+        </div>
+
+        <div class="cfg-section">
+          <h4>2. Discord Webhook (Instant Mobile Ping)</h4>
+          <p class="cfg-hint">In Discord: Server/Channel Settings → Integrations → Webhooks → Copy Webhook URL. Stored only in your browser.</p>
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <input type="url" id="discord-webhook-input" placeholder="https://discord.com/api/webhooks/..." />
+          </div>
+          <button class="btn btn-primary" id="test-discord-btn">Send Test to Discord</button>
+        </div>
+
+        <div class="cfg-section">
+          <h4>3. Telegram Bot (Direct to Phone)</h4>
+          <p class="cfg-hint">Message <strong>@BotFather</strong> for a Bot Token, and <strong>@userinfobot</strong> for your Chat ID. Stored privately in your browser.</p>
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <input type="text" id="tg-token-input" placeholder="Bot Token (e.g. 123456:ABC-DEF...)" />
+          </div>
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <input type="text" id="tg-chat-input" placeholder="Chat ID (e.g. 987654321)" />
+          </div>
+          <button class="btn btn-emerald" id="test-tg-btn">Send Test to Telegram</button>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.74rem; margin-bottom:0.9rem; cursor:pointer;">
+          <input type="checkbox" id="auto-today-chk" checked />
+          Auto-ping phone once per day if any tracked release/event drops TODAY
+        </label>
+
+        <button class="btn btn-gold" style="width:100%; justify-content:center; padding:0.6rem;" id="save-alert-cfg-btn">Save Alert Settings</button>
+      </div>
+    </div>
   </div>
 
   <!-- Trailer Popup Modal -->
@@ -1300,7 +1365,16 @@
     ];
 
     const LS_KEY = "pulse_global_gh_v2";
+    const ALERT_CFG_KEY = "pulse_alert_channels_v1";
     let hasBackend = false;
+
+    let alertCfg = {
+      discordWebhook: "",
+      tgToken: "",
+      tgChatId: "",
+      autoToday: true,
+      lastAutoPingDate: ""
+    };
 
     let state = {
       font: "editorial",
@@ -1311,8 +1385,8 @@
       tracked: ["mov-1", "evt-1", "evt-5"],
       wikiImages: JSON.parse(localStorage.getItem("pulse_wiki_cache") || "{}"),
       notifications: [
-        { id: "n1", text: "Update #1 Active: Live Kenya, Africa & Football feeds enabled!", time: "Today", unread: true },
-        { id: "n2", text: "Official EA, KONAMI & Valve in-game updates tracker active.", time: "Live", unread: true }
+        { id: "n1", text: "Update #2 Active: Telegram & Discord Phone Drop Alerts ready!", time: "Today", unread: true },
+        { id: "n2", text: "Live Kenya, Africa & Football feeds active.", time: "Live", unread: true }
       ]
     };
 
@@ -1326,6 +1400,83 @@
     let hlsInstance = null;
     let searchQuery = "";
     let tickerIdx = 0;
+
+    function loadAlertCfg() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(ALERT_CFG_KEY) || "null");
+        if (raw) alertCfg = { ...alertCfg, ...raw };
+      } catch {}
+    }
+
+    function saveAlertCfg() {
+      try {
+        localStorage.setItem(ALERT_CFG_KEY, JSON.stringify(alertCfg));
+      } catch {}
+    }
+
+    async function sendDiscordAlert(title, message, linkUrl = "") {
+      if (!alertCfg.discordWebhook) return false;
+      try {
+        const res = await fetch(alertCfg.discordWebhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            embeds: [{
+              title: `🔮 PULSE · GLOBAL — ${title}`,
+              description: linkUrl ? `${message}\n\n[Open Official Link ↗](${linkUrl})` : message,
+              color: 11032055
+            }]
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function sendTelegramAlert(title, message, linkUrl = "") {
+      if (!alertCfg.tgToken || !alertCfg.tgChatId) return false;
+      try {
+        const text = `🔮 <b>PULSE · GLOBAL</b>\n<b>${escapeHtml(title)}</b>\n${escapeHtml(message)}${linkUrl ? `\n\n🔗 ${linkUrl}` : ""}`;
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(alertCfg.tgToken)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: alertCfg.tgChatId,
+            text,
+            parse_mode: "HTML"
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function dispatchAllAlerts(title, message, linkUrl = "") {
+      fireBrowserPush(`PULSE GLOBAL · ${title}`, message);
+      await Promise.allSettled([
+        sendDiscordAlert(title, message, linkUrl),
+        sendTelegramAlert(title, message, linkUrl)
+      ]);
+    }
+
+    function checkTodayDropsAlert() {
+      if (!alertCfg.autoToday) return;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (alertCfg.lastAutoPingDate === todayStr) return;
+
+      const dropsToday = getAllItems().filter(
+        it => state.tracked.includes(it.id) && it.date === todayStr
+      );
+
+      if (dropsToday.length > 0 && (alertCfg.discordWebhook || (alertCfg.tgToken && alertCfg.tgChatId))) {
+        alertCfg.lastAutoPingDate = todayStr;
+        saveAlertCfg();
+        const names = dropsToday.map(d => `• ${d.title}`).join("\n");
+        dispatchAllAlerts(`Dropping TODAY (${todayStr})`, names, dropsToday[0].ticketUrl || "");
+      }
+    }
 
     function updateClocks() {
       const now = new Date();
@@ -1361,6 +1512,7 @@
     }
 
     async function initApp() {
+      loadAlertCfg();
       try {
         const res = await fetch("/api/state");
         const ct = res.headers.get("content-type") || "";
@@ -1401,6 +1553,7 @@
       hydrateWikiImages();
       loadGameUpdates();
       loadLiveNews(false);
+      checkTodayDropsAlert();
     }
 
     async function savePrefs() {
@@ -1483,7 +1636,6 @@
       return { text: "OUT NOW", cls: "cd-out", diffDays };
     }
 
-    // Official In-Game Updates
     async function loadGameUpdates() {
       if (hasBackend) {
         try {
@@ -1539,7 +1691,6 @@
       }
     }, 5500);
 
-    // Live International + Kenya & Africa News (Capital FM, KBC, BBC Africa, TechCabal, Disrupt Africa, BBC Sport)
     async function loadLiveNews(showNotice = true) {
       const btn = document.getElementById("sync-live-btn");
       btn.disabled = true;
@@ -1553,7 +1704,6 @@
         } catch {}
       }
 
-      // Kenya, Africa, Sports & Global RSS Feeds via RSS2JSON
       const rssFeeds = [
         { url: "https://www.capitalfm.co.ke/news/feed/", cat: "Business", reg: "Africa & Kenya", src: "Capital FM Kenya" },
         { url: "https://www.kbc.co.ke/feed/", cat: "Politics", reg: "Africa & Kenya", src: "KBC Digital" },
@@ -1574,21 +1724,17 @@
             if (!it.title) return;
             items.push({
               id: `rss-${f.src}-${i}-${it.title.slice(0, 10)}`,
-              title: it.title,
-              category: f.cat,
-              region: f.reg,
+              title: it.title, category: f.cat, region: f.reg,
               date: (it.pubDate || "").slice(0, 10) || "Live",
               source: f.src,
               desc: (it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 175) || `Live report from ${f.src}.`,
               image: it.enclosure?.link || it.thumbnail || "",
-              url: it.link,
-              isLiveApi: true
+              url: it.link, isLiveApi: true
             });
           });
         } catch {}
       }));
 
-      // Native CORS Spaceflight & Hacker News
       try {
         const res = await fetch("https://api.spaceflightnewsapi.net/v4/articles/?limit=3");
         if (res.ok) {
@@ -1617,7 +1763,6 @@
         }
       } catch {}
 
-      // Deduplicate by title
       const seen = new Set();
       items = items.filter(it => {
         const key = it.title.toLowerCase().trim();
@@ -2070,7 +2215,7 @@
         state.tracked.push(id);
         addNotification(`Tracking "${item.title}" (${item.date}).`);
         showToast(`Alerts enabled for ${item.title}`);
-        fireBrowserPush("PULSE GLOBAL · Tracking Active", `${item.title} (${item.date})`);
+        dispatchAllAlerts("Tracking Enabled", `${item.title} (${item.date}) — ${item.desc}`, item.ticketUrl || item.url || "");
       }
       savePrefs();
       renderFeed();
@@ -2094,21 +2239,61 @@
       }
     }
 
+    // Alert Settings Modal Handlers
+    document.getElementById("open-alert-cfg-btn").addEventListener("click", () => {
+      document.getElementById("discord-webhook-input").value = alertCfg.discordWebhook;
+      document.getElementById("tg-token-input").value = alertCfg.tgToken;
+      document.getElementById("tg-chat-input").value = alertCfg.tgChatId;
+      document.getElementById("auto-today-chk").checked = alertCfg.autoToday;
+      document.getElementById("alert-cfg-modal").classList.add("open");
+    });
+
+    function closeAlertCfgModal() {
+      document.getElementById("alert-cfg-modal").classList.remove("open");
+    }
+
+    document.getElementById("save-alert-cfg-btn").addEventListener("click", () => {
+      alertCfg.discordWebhook = document.getElementById("discord-webhook-input").value.trim();
+      alertCfg.tgToken = document.getElementById("tg-token-input").value.trim();
+      alertCfg.tgChatId = document.getElementById("tg-chat-input").value.trim();
+      alertCfg.autoToday = document.getElementById("auto-today-chk").checked;
+      saveAlertCfg();
+      closeAlertCfgModal();
+      showToast("Phone & Chat alert settings saved!");
+    });
+
+    document.getElementById("test-discord-btn").addEventListener("click", async () => {
+      alertCfg.discordWebhook = document.getElementById("discord-webhook-input").value.trim();
+      if (!alertCfg.discordWebhook) return showToast("Paste a Discord Webhook URL first.");
+      saveAlertCfg();
+      const ok = await sendDiscordAlert("Test Drop Alert", "Your PULSE · GLOBAL Discord notifications are live!", window.location.href);
+      showToast(ok ? "Discord test sent! Check your Discord channel." : "Discord webhook failed—check the URL.");
+    });
+
+    document.getElementById("test-tg-btn").addEventListener("click", async () => {
+      alertCfg.tgToken = document.getElementById("tg-token-input").value.trim();
+      alertCfg.tgChatId = document.getElementById("tg-chat-input").value.trim();
+      if (!alertCfg.tgToken || !alertCfg.tgChatId) return showToast("Enter both Bot Token and Chat ID.");
+      saveAlertCfg();
+      const ok = await sendTelegramAlert("Test Drop Alert", "Your PULSE · GLOBAL Telegram alerts are live!", window.location.href);
+      showToast(ok ? "Telegram test sent! Check your phone." : "Telegram failed—verify Bot Token & Chat ID.");
+    });
+
     document.getElementById("enable-push-btn").addEventListener("click", async () => {
       if (!("Notification" in window)) return showToast("Browser notifications not supported.");
       const perm = await Notification.requestPermission();
       if (perm === "granted") {
-        showToast("Desktop notifications enabled!");
-        fireBrowserPush("PULSE GLOBAL", "Live international release, game patch & event alerts active!");
+        showToast("Browser push enabled!");
+        fireBrowserPush("PULSE GLOBAL", "Live release, game patch & event alerts active!");
       } else {
         showToast("Notification permission denied.");
       }
     });
 
     document.getElementById("test-alert-btn").addEventListener("click", () => {
-      addNotification("Test Alert: Official game patch & global release monitor active.");
-      fireBrowserPush("PULSE GLOBAL · Instant Alert", "You will receive alerts here when tracked drops go live!");
-      showToast("Alert added to Notification Feed!");
+      addNotification("Test Alert: Phone, Discord, Telegram & Radar monitors active.");
+      dispatchAllAlerts("Test Alert", "PULSE · GLOBAL drop & event alerts are active!", window.location.href);
+      showToast("Alert dispatched to active channels!");
     });
 
     document.getElementById("clear-notifs-btn").addEventListener("click", async () => {
@@ -2166,6 +2351,7 @@
       }
       savePrefs();
       addNotification(`Tracked "${title}" (${date}).`);
+      dispatchAllAlerts("New Custom Tracker", `${title} (${date})`, ticketUrl || "");
 
       document.getElementById("new-title").value = "";
       document.getElementById("new-ticket").value = "";
