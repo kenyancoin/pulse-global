@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>PULSE · GLOBAL | Releases, Patches, Events & Trailers</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Outfit:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    :root {
+      --bg-main: #07040e;
+      --bg-card: rgba(18, 12, 34, 0.88);
+      --border: rgba(192, 132, 252, 0.14);
+      --border-strong: rgba(192, 132, 252, 0.32);
+      --text-main: #f3e8ff;
+      --text-muted: #a796c4;
+      --text-dim: #6e5d8c;
+      --accent: #c084fc;
+      --emerald: #34d399;
+      --gold: #f5c451;
+      --rose: #fb7185;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, sans-serif;
+    }
+
+    body[data-font="minimal"] { --font-display: "Outfit", sans-serif; --font-body: "Inter", sans-serif; }
+    body[data-font="editorial"] { --font-display: "Cormorant Garamond", Georgia, serif; --font-body: "Plus Jakarta Sans", sans-serif; }
+    body[data-font="cyber"] { --font-display: "Space Grotesk", sans-serif; --font-body: "JetBrains Mono", monospace; }
+    body[data-font="avant"] { --font-display: "Syne", sans-serif; --font-body: "DM Sans", sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: radial-gradient(circle at 22% 0%, #2a1254 0%, #100722 45%, var(--bg-main) 82%);
+      color: var(--text-main);
+      font-size: 12.2px;
+      font-weight: 300;
+      line-height: 1.48;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .card-title, .brand, .fancy {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(192, 132, 252, 0.25); border-radius: 10px; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 6, 20, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 0.45rem;
+    }
+
+    .brand-light { font-weight: 400; color: #faf5ff; font-family: var(--font-display); }
+    .brand-accent { font-weight: 600; color: var(--accent); font-family: var(--font-display); }
+    .brand-tag {
+      font-family: var(--font-body);
+      font-size: 0.54rem;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .view-tabs { display: flex; gap: 0.22rem; flex-wrap: wrap; }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.34rem 0.66rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tab-btn:hover { color: #fff; background: rgba(192, 132, 252, 0.08); }
+    .tab-btn.active {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+    }
+    .tab-btn.patches-tab.active {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+    .tab-btn.trailers-tab.active {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+    }
+    .tab-btn.events-tab.active {
+      background: rgba(245, 196, 81, 0.16);
+      border-color: rgba(245, 196, 81, 0.42);
+      color: #fde68a;
+    }
+
+    .font-select {
+      background: rgba(192, 132, 252, 0.08);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .font-select option { background: #140c26; color: #fff; }
+
+    /* IN-GAME OFFICIAL UPDATES BAR */
+    .ingame-bar {
+      background: linear-gradient(90deg, rgba(88, 28, 135, 0.35), rgba(17, 10, 32, 0.95), rgba(6, 78, 59, 0.28));
+      border-bottom: 1px solid var(--border);
+      padding: 0.42rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ingame-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 240px;
+      overflow: hidden;
+    }
+
+    .ingame-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: blink 1.4s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .ingame-ticker-text {
+      font-size: 0.74rem;
+      color: #f3e8ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .ingame-ticker-text:hover { color: #fff; text-decoration: underline; }
+
+    .studio-tag {
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #faf5ff; }
+    .btn-emerald { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .btn-rose { background: linear-gradient(135deg, #fb7185, #be185d); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #fde047, #eab308); color: #1c1917; }
+    .btn-outline { background: rgba(192, 132, 252, 0.06); border: 1px solid var(--border-strong); color: var(--text-main); }
+    .btn-outline:hover { background: rgba(192, 132, 252, 0.16); }
+
+    .badge-dot {
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.6rem;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 215px 1fr 285px;
+      gap: 1rem;
+      max-width: 1480px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .sidebar-left { position: sticky; top: 68px; }
+    .filter-group { margin-bottom: 1.05rem; }
+    .filter-group:last-child { margin-bottom: 0; }
+
+    .filter-title {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 0.45rem;
+      font-weight: 500;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.45rem 0.7rem;
+      background: rgba(6, 3, 14, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.75rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: rgba(192, 132, 252, 0.55); }
+
+    .cat-list { list-style: none; }
+    .cat-item {
+      padding: 0.36rem 0.55rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.15s;
+    }
+    .cat-item:hover { background: rgba(192, 132, 252, 0.08); color: #fff; }
+    .cat-item.active { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; font-weight: 500; }
+    .cat-count { font-size: 0.64rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+    /* Hero Spotlight */
+    .hero-spotlight {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 0.95rem;
+      min-height: 158px;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(135deg, #2b1254, #0b0617);
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      opacity: 0.38;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 5, 22, 0.96) 0%, rgba(22, 10, 44, 0.75) 55%, rgba(12, 6, 24, 0.4) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: rgba(168, 85, 247, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-content h1 { font-size: 1.4rem; color: #faf5ff; line-height: 1.15; }
+    .hero-content p { font-size: 0.74rem; color: #d8b4fe; margin-top: 4px; max-width: 520px; }
+
+    .eat-clock {
+      font-size: 0.68rem;
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* TRAILERS THEATER */
+    .theater-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .theater-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040208;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theater-video-wrap iframe,
+    .theater-video-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+    }
+
+    .theater-bar {
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .theater-bar h2 { font-size: 1.2rem; color: #faf5ff; }
+    .theater-bar p { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .region-pills { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+    .pill-filter {
+      background: rgba(192, 132, 252, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-filter:hover { color: #fff; }
+    .pill-filter.active {
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+    }
+
+    /* Cards Grid */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .release-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.22s ease;
+    }
+
+    .release-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(29, 18, 52, 0.95);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(88, 28, 135, 0.3);
+    }
+
+    .card-media {
+      position: relative;
+      height: 148px;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-fallback-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      opacity: 0.9;
+    }
+
+    .art-Gaming { background: radial-gradient(circle at 30% 20%, #5b21b6, #110822 80%); }
+    .art-Movies { background: radial-gradient(circle at 30% 20%, #9d174d, #110822 80%); }
+    .art-Events { background: radial-gradient(circle at 30% 20%, #86198f, #110822 80%); }
+    .art-Business { background: radial-gradient(circle at 30% 20%, #6d28d9, #110822 80%); }
+    .art-Politics { background: radial-gradient(circle at 30% 20%, #3730a3, #110822 80%); }
+    .art-Travel { background: radial-gradient(circle at 30% 20%, #0f766e, #110822 80%); }
+    .art-Tech { background: radial-gradient(circle at 30% 20%, #4c1d95, #110822 80%); }
+    .art-Culture { background: radial-gradient(circle at 30% 20%, #a21caf, #110822 80%); }
+
+    .card-cover-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.4s ease;
+    }
+    .release-card:hover .card-cover-img { transform: scale(1.04); }
+
+    .card-media-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to top, rgba(18, 12, 34, 0.96) 0%, rgba(18, 12, 34, 0.15) 55%, rgba(7, 4, 14, 0.48) 100%);
+      pointer-events: none;
+    }
+
+    .card-top-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .play-overlay-btn {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      background: rgba(15, 7, 30, 0.78);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 3px;
+      transition: 0.2s;
+    }
+    .play-overlay-btn:hover { background: #a855f7; border-color: #d8b4fe; transform: translate(-50%, -50%) scale(1.08); }
+
+    .cat-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      background: rgba(10, 5, 22, 0.76);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+    }
+    .cat-Gaming { color: #ddd6fe; border-color: rgba(167, 139, 250, 0.5); }
+    .cat-Movies { color: #fecdd3; border-color: rgba(251, 113, 133, 0.5); }
+    .cat-Events { color: #fef08a; border-color: rgba(245, 196, 81, 0.55); }
+    .cat-Business { color: #fde68a; border-color: rgba(245, 196, 81, 0.45); }
+    .cat-Politics { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.45); }
+    .cat-Travel { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.45); }
+    .cat-Tech { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.5); }
+    .cat-Culture { color: #f5d0fe; border-color: rgba(232, 121, 249, 0.5); }
+
+    .countdown-pill {
+      font-size: 0.58rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+    .cd-today { background: rgba(225, 29, 72, 0.8); color: #fff; border: 1px solid rgba(251, 113, 133, 0.6); }
+    .cd-soon { background: rgba(180, 83, 9, 0.8); color: #fef08a; border: 1px solid rgba(245, 196, 81, 0.5); }
+    .cd-out { background: rgba(5, 150, 105, 0.8); color: #ecfdf5; border: 1px solid rgba(52, 211, 153, 0.5); }
+    .cd-live { background: rgba(126, 34, 206, 0.82); color: #f3e8ff; border: 1px solid rgba(192, 132, 252, 0.55); }
+
+    .card-body {
+      padding: 0.78rem 0.85rem 0.82rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 0.55rem;
+    }
+
+    .card-title { font-size: 1.05rem; color: #faf5ff; line-height: 1.25; }
+    .card-desc {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ticket-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.42rem 0.65rem;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.16), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      color: #fde68a;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      transition: 0.18s;
+    }
+    .ticket-cta:hover {
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.3), rgba(168, 85, 247, 0.28));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Official In-Game Patch Card */
+    .patch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .patch-card:hover { border-color: var(--border-strong); background: rgba(25, 16, 46, 0.95); }
+
+    .patch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-pill {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #f3e8ff;
+    }
+
+    /* Calendar List */
+    .calendar-month {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .calendar-month h3 {
+      font-size: 1.15rem;
+      color: #e9d5ff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .cal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .cal-row:last-child { border-bottom: none; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      padding-top: 0.5rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .card-actions { display: flex; gap: 0.28rem; align-items: center; flex-wrap: wrap; }
+
+    .icon-btn {
+      background: rgba(192, 132, 252, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.24rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      cursor: pointer;
+      transition: 0.15s;
+      text-decoration: none;
+    }
+    .icon-btn:hover { color: #fff; border-color: var(--border-strong); }
+    .icon-btn.tracked { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.5); color: #e9d5ff; }
+    .icon-btn.saved { background: rgba(245, 196, 81, 0.18); border-color: rgba(245, 196, 81, 0.42); color: var(--gold); }
+    .icon-btn.trailer-pill { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.38); color: #fecdd3; }
+    .icon-btn.ticket-pill { background: rgba(245, 196, 81, 0.15); border-color: rgba(245, 196, 81, 0.45); color: #fde68a; }
+
+    /* Right Sidebar */
+    .sidebar-right {
+      position: sticky;
+      top: 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .notif-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .notif-header h3 { font-size: 0.95rem; }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      background: rgba(6, 3, 14, 0.48);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.71rem;
+    }
+    .notif-item.unread { border-left-color: var(--emerald); }
+    .notif-time { font-size: 0.61rem; color: var(--text-dim); margin-top: 2px; }
+
+    .radar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.42rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.71rem;
+      gap: 0.5rem;
+    }
+    .radar-row:last-child { border-bottom: none; }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 3, 16, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: #130b24;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .modal-card.modal-wide { max-width: 780px; }
+
+    .modal-header {
+      padding: 0.85rem 1.15rem;
+      background: rgba(192, 132, 252, 0.06);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.35rem; cursor: pointer; }
+    .modal-body { padding: 1.1rem; max-height: 80vh; overflow-y: auto; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.5rem 0.65rem;
+      background: rgba(6, 3, 14, 0.55);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #160d29;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      color: #faf5ff;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: 0.25s;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1150px) {
+      .layout { grid-template-columns: 1fr 275px; }
+      .sidebar-left {
+        position: static;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.85rem;
+      }
+      .filter-group { margin-bottom: 0; }
+      .cat-list { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar-right { position: static; }
+    }
+  </style>
+</head>
+<body data-font="editorial">
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <span class="brand-light">PULSE</span><span class="brand-accent">GLOBAL</span>
+        <span class="brand-tag" id="mode-badge">CLOUD LIVE</span>
+      </div>
+      <div class="view-tabs">
+        <button class="tab-btn active" data-view="all">All Radar</button>
+        <button class="tab-btn patches-tab" data-view="patches">🎮 Game Patches</button>
+        <button class="tab-btn events-tab" data-view="events">🎪 Events & Tickets</button>
+        <button class="tab-btn trailers-tab" data-view="trailers">🎬 Trailers</button>
+        <button class="tab-btn" data-view="calendar">📅 Calendar</button>
+        <button class="tab-btn" data-view="watchlist">⭐ Watchlist <span id="watchlist-count">0</span></button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <select id="font-switcher" class="font-select" title="Choose Typography">
+        <option value="editorial">Aa: Luxury Serif</option>
+        <option value="minimal">Aa: Minimal Thin</option>
+        <option value="cyber">Aa: Cyber Mono</option>
+        <option value="avant">Aa: Avant Display</option>
+      </select>
+      <button class="btn btn-primary" id="sync-live-btn">⚡ Sync All Live</button>
+      <button class="btn btn-emerald" id="open-add-btn">+ Track</button>
+      <button class="btn btn-outline" id="enable-push-btn">🔔 Alerts</button>
+      <button class="btn btn-outline" id="test-alert-btn">
+        <span class="badge-dot" id="notif-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- OFFICIAL IN-GAME UPDATES NOTIFICATION BAR -->
+  <div class="ingame-bar">
+    <div class="ingame-left">
+      <span class="ingame-label"><span class="pulse-dot"></span> IN-GAME LIVE</span>
+      <div class="ingame-ticker-text" id="ingame-ticker-text" onclick="switchView('patches')">
+        Loading official updates from EA, KONAMI, Valve, GGG & Mojang...
+      </div>
+    </div>
+    <div style="display:flex; gap:0.4rem; align-items:center; flex-shrink:0;">
+      <a id="ingame-official-link" class="btn btn-outline" target="_blank" rel="noopener" style="padding:0.22rem 0.65rem; font-size:0.66rem;">Official Note ↗</a>
+      <button class="btn btn-emerald" onclick="switchView('patches')" style="padding:0.22rem 0.65rem; font-size:0.66rem;">All Patches</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="panel sidebar-left">
+      <div class="filter-group">
+        <div class="filter-title">Search Releases, Patches & Events</div>
+        <input type="text" id="search-input" class="search-box" placeholder="EA FC, Konami, SolFest, Dune..." />
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Categories</div>
+        <ul class="cat-list" id="category-list"></ul>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero-spotlight" id="hero-spotlight">
+        <img id="hero-bg-img" class="hero-bg-img" alt="" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div>
+            <span class="hero-eyebrow">GLOBAL RADAR · NAIROBI EAT (UTC+3)</span>
+            <h1>Live Releases, Official Studio Patches & Global Tickets</h1>
+            <p>Tracking official **EA / KONAMI / Valve** in-game events, international news feeds, global event tickets, and HD trailers.</p>
+          </div>
+          <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+            <div class="eat-clock" id="eat-clock">EAT --:--:--</div>
+            <button class="btn btn-emerald" onclick="switchView('patches')">🎮 Game Patches</button>
+            <button class="btn btn-gold" onclick="switchView('events')">🎟️ Events</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inline Theater Player (Trailers Tab) -->
+      <section class="theater-box" id="theater-box" style="display:none;">
+        <div class="theater-video-wrap" id="inline-player-container"></div>
+        <div class="theater-bar">
+          <div>
+            <h2 id="theater-title">Select a Trailer</h2>
+            <p id="theater-sub">Watch official movie & game trailers directly in the theater.</p>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="inline-mode-btn" onclick="cyclePlayerMode('inline')">Source: YouTube</button>
+            <a id="theater-yt-link" class="btn btn-outline" target="_blank" rel="noopener">YouTube ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="region-pills" id="toolbar-pills"></div>
+        <div style="font-size:0.7rem; color:var(--text-dim);" id="result-count">0 items</div>
+      </div>
+
+      <div class="feed-grid" id="feed-grid"></div>
+      <div id="calendar-view" style="display:none;"></div>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="panel">
+        <div class="notif-header">
+          <h3>🔔 Notification Feed</h3>
+          <button class="icon-btn" id="clear-notifs-btn">Clear</button>
+        </div>
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="notif-header">
+          <h3>⏳ Live Countdowns</h3>
+        </div>
+        <div id="upcoming-radar"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Trailer Popup Modal -->
+  <div class="modal-overlay" id="trailer-modal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="modal-trailer-title">Official Trailer</h3>
+        <button class="close-btn" onclick="closeTrailerModal()">&times;</button>
+      </div>
+      <div class="theater-video-wrap" id="modal-player-container"></div>
+      <div class="theater-bar">
+        <span id="modal-trailer-sub" style="font-size:0.73rem; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="modal-mode-btn" onclick="cyclePlayerMode('modal')">Source: YouTube</button>
+          <a id="modal-trailer-yt" class="btn btn-outline" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Tracker Modal -->
+  <div class="modal-overlay" id="add-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Track New Release or Event</h3>
+        <button class="close-btn" onclick="closeAddModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="new-title" placeholder="e.g. Blankets & Wine / GTA VI" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="new-cat">
+            <option value="Events">🎪 Entertainment Events</option>
+            <option value="Gaming">🎮 Gaming</option>
+            <option value="Movies">🎬 Movies & TV</option>
+            <option value="Business">💼 Business & Finance</option>
+            <option value="Politics">🏛️ Politics & Policy</option>
+            <option value="Travel">✈️ Travel & Visas</option>
+            <option value="Tech">🚀 Tech & Space</option>
+            <option value="Culture">🎵 Music & Culture</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Region</label>
+          <select id="new-region">
+            <option value="Global">Global</option>
+            <option value="Africa & Kenya">Africa & Kenya</option>
+            <option value="North America">North America</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia-Pacific">Asia-Pacific</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Release / Event Date</label>
+          <input type="date" id="new-date" />
+        </div>
+        <div class="form-group">
+          <label>Ticket / Registration URL (optional)</label>
+          <input type="url" id="new-ticket" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>YouTube Trailer URL or ID (optional)</label>
+          <input type="text" id="new-trailer" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="form-group">
+          <label>Cover Image URL (optional)</label>
+          <input type="url" id="new-img" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>Summary / Notes</label>
+          <textarea id="new-desc" rows="2" placeholder="Venue, lineup, platforms, or details..."></textarea>
+        </div>
+        <button class="btn btn-emerald" style="width:100%; justify-content:center; padding:0.6rem;" id="save-custom-btn">Save & Track</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "ALL", label: "All Categories", icon: "🌐" },
+      { id: "Events", label: "Events & Tickets", icon: "🎪" },
+      { id: "Gaming", label: "Gaming", icon: "🎮" },
+      { id: "Movies", label: "Movies & TV", icon: "🎬" },
+      { id: "Business", label: "Business & Markets", icon: "💼" },
+      { id: "Politics", label: "Politics & World", icon: "🏛️" },
+      { id: "Travel", label: "Travel & Aviation", icon: "✈️" },
+      { id: "Tech", label: "Tech & Space", icon: "🚀" },
+      { id: "Culture", label: "Music & Culture", icon: "🎵" }
+    ];
+
+    const CAT_ICONS = {
+      Events: "🎪", Gaming: "🎮", Movies: "🎬", Business: "📈",
+      Politics: "🏛️", Travel: "✈️", Tech: "🚀", Culture: "🎵"
+    };
+
+    // Official Studio Game Patch & Event Seed (used automatically on static GitHub Pages)
+    const STUDIO_FEED_SEED = [
+      {
+        id: "st-ea-fc", studio: "EA", game: "EA SPORTS FC 26", tag: "EVENT", date: "2026-12-18",
+        title: "FC 26 Holiday Promo, Live Ultimate Team SBCs & Pitch Notes",
+        summary: "Official Electronic Arts live tuning, squad building challenges, and seasonal Ultimate Team campaign updates.",
+        url: "https://www.ea.com/games/ea-sports-fc/fc-26/news",
+        officialSite: "https://www.ea.com/games/ea-sports-fc/fc-26/news"
+      },
+      {
+        id: "st-konami-ef", studio: "KONAMI", game: "eFootball™", tag: "EVENT", date: "2026-12-18",
+        title: "eFootball™ Festive Campaign, Epic Packs & Maintenance Schedule",
+        summary: "Official KONAMI weekly live-update ratings, login bonus campaigns, and PvP event competitions.",
+        url: "https://www.konami.com/efootball/en/",
+        officialSite: "https://www.konami.com/efootball/en/"
+      },
+      {
+        id: "st-ea-apex", studio: "EA", game: "Apex Legends", tag: "PATCH", date: "2026-12-17",
+        title: "Apex Legends Live Balance & Collection Event Notes",
+        summary: "Official Respawn & EA weapon tuning, Legend adjustments, and limited-time mode rotation.",
+        url: "https://www.ea.com/games/apex-legends/news",
+        officialSite: "https://www.ea.com/games/apex-legends/news"
+      },
+      {
+        id: "st-konami-ygo", studio: "KONAMI", game: "Yu-Gi-Oh! Master Duel", tag: "EVENT", date: "2026-12-16",
+        title: "New Selection Pack & Duelist Cup Official Notice",
+        summary: "Official KONAMI banlist updates, featured card packs, and ranked cup rewards.",
+        url: "https://www.konami.com/yugioh/masterduel/",
+        officialSite: "https://www.konami.com/yugioh/masterduel/"
+      },
+      {
+        id: "st-valve-cs2", studio: "Valve", game: "Counter-Strike 2", tag: "PATCH", date: "2026-12-16",
+        title: "Counter-Strike 2 Release Notes & Premier Map Updates",
+        summary: "Official Valve gameplay fixes, Armory updates, and server performance patches.",
+        url: "https://www.counter-strike.net/news",
+        officialSite: "https://www.counter-strike.net/news"
+      },
+      {
+        id: "st-ggg-poe2", studio: "GGG", game: "Path of Exile 2", tag: "PATCH", date: "2026-12-15",
+        title: "Path of Exile 2 — 1.0 Post-Launch Hotfixes & Endgame Tuning",
+        summary: "Official Grinding Gear Games patch notes covering boss drops, skill balance, and server stability.",
+        url: "https://pathofexile2.com/",
+        officialSite: "https://pathofexile2.com/"
+      },
+      {
+        id: "st-krafton-pubg", studio: "Krafton", game: "PUBG: BATTLEGROUNDS", tag: "PATCH", date: "2026-12-14",
+        title: "PUBG Winter Map Event & Weapon Balance Update",
+        summary: "Official Krafton patch notes, ranked season rotation, and winter survival events.",
+        url: "https://pubg.com/en/news",
+        officialSite: "https://pubg.com/en/news"
+      },
+      {
+        id: "st-netease-mr", studio: "NetEase", game: "Marvel Rivals", tag: "EVENT", date: "2026-12-15",
+        title: "Marvel Rivals Seasonal Hero Balance & Holiday Skins",
+        summary: "Official NetEase seasonal patch notes, hero team-up adjustments, and limited-time event.",
+        url: "https://www.marvelrivals.com/",
+        officialSite: "https://www.marvelrivals.com/"
+      },
+      {
+        id: "st-mojang-mc", studio: "Mojang", game: "Minecraft", tag: "PATCH", date: "2026-12-14",
+        title: "Minecraft Snapshot & Bedrock Game Drop Updates",
+        summary: "Official Mojang biome updates, mob changes, and Java/Bedrock release notes.",
+        url: "https://www.minecraft.net/en-us/articles",
+        officialSite: "https://www.minecraft.net/en-us/articles"
+      }
+    ];
+
+    const SEED_ITEMS = [
+      {
+        id: "evt-1", title: "SolFest 2026 — Uhuru Gardens (Nairobi)", category: "Events", region: "Africa & Kenya",
+        date: "2026-12-18", source: "Uhuru Gardens, Nairobi",
+        desc: "Three-night flagship Kenyan music & electronic festival by Sauti Sol & Sol Group (Dec 17–19).",
+        wiki: "Sauti_Sol", ticketUrl: "https://solfest.hustlesasa.shop/", ticketLabel: "🎟️ Buy Tickets on Hustlesasa", url: ""
+      },
+      {
+        id: "evt-2", title: "Jack White Live at Masshouse (Nairobi)", category: "Events", region: "Africa & Kenya",
+        date: "2026-12-18", source: "Masshouse, Ngong Racecourse",
+        desc: "Rock icon Jack White wraps his African tour tonight in Nairobi. Passes from KES 4,500.",
+        wiki: "Jack_White", ticketUrl: "https://jackwhite.hustlesasa.shop/", ticketLabel: "🎟️ Buy Tickets (KES 4,500+)", url: ""
+      },
+      {
+        id: "evt-3", title: "Konshens Live: Dancehall Detention", category: "Events", region: "Africa & Kenya",
+        date: "2026-12-18", source: "Sarit Expo Centre, Nairobi",
+        desc: "Highschool Reunion dancehall showcase live at Sarit Expo Centre tonight. Regular KES 6,000 · VIP KES 11,000.",
+        wiki: "Konshens", ticketUrl: "https://tikiti.co.ke/", ticketLabel: "🎟️ Buy Tickets on Tikiti", url: ""
+      },
+      {
+        id: "evt-4", title: "HSBC SVNS 2 Nairobi — International Rugby", category: "Events", region: "Africa & Kenya",
+        date: "2027-01-23", source: "Talanta Sports Stadium, Nairobi",
+        desc: "World Rugby Sevens Challenger Series stops in Nairobi (Jan 23–24). Passes from KES 1,500.",
+        wiki: "Kenya_national_rugby_sevens_team", ticketUrl: "https://tikohub.com/", ticketLabel: "🎟️ Buy Tickets on TikoHUB", url: ""
+      },
+      {
+        id: "evt-5", title: "69th Annual Grammy Awards (Los Angeles)", category: "Events", region: "North America",
+        date: "2027-02-07", source: "Crypto.com Arena · ABC / Disney+",
+        desc: "RAYE (11 noms), ROSALÍA (9), Bruno Mars, Taylor Swift & Olivia Rodrigo headline music's biggest night.",
+        wiki: "69th_Annual_Grammy_Awards", ticketUrl: "https://www.grammy.com/awards", ticketLabel: "🪪 Official Academy & Broadcast Info", url: ""
+      },
+      {
+        id: "evt-6", title: "99th Academy Awards (The Oscars 2027)", category: "Events", region: "North America",
+        date: "2027-03-14", source: "Dolby Theatre, Hollywood",
+        desc: "Cinema's premier awards night honoring Dune: Part Three, The Odyssey & global filmmaking.",
+        wiki: "99th_Academy_Awards", ticketUrl: "https://www.oscars.org/", ticketLabel: "🪪 Official Oscars Portal", url: ""
+      },
+      {
+        id: "evt-7", title: "Coachella Valley Music & Arts Festival 2027", category: "Events", region: "North America",
+        date: "2027-04-09", source: "Empire Polo Club, California",
+        desc: "Two weekends (Apr 9–11 & 16–18) headlined by Dua Lipa, Tame Impala & SZA.",
+        wiki: "Coachella", ticketUrl: "https://www.coachella.com/passes", ticketLabel: "🎟️ Festival Passes & Waitlist", url: ""
+      },
+      {
+        id: "evt-8", title: "80th Cannes Film Festival (La Croisette)", category: "Events", region: "Europe",
+        date: "2027-05-11", source: "Palais des Festivals, France",
+        desc: "Milestone 80th edition (May 11–22). Accreditation & 3 Days in Cannes registration opens Feb 2027.",
+        wiki: "Cannes_Film_Festival", ticketUrl: "https://www.festival-cannes.com/en/take-part/accreditations/", ticketLabel: "🪪 Register / Accreditation", url: ""
+      },
+      {
+        id: "gam-1", title: "Path of Exile 2 — 1.0 Full Release", category: "Gaming", region: "Global",
+        date: "2026-12-11", source: "Grinding Gear Games · PC / Consoles", searchQuery: "Path of Exile 2",
+        desc: "Full campaign launch with Acts 5 & 6, new classes, and free-to-play global access.",
+        wiki: "Path_of_Exile_2", trailerId: "k1BfQnATN5U", url: ""
+      },
+      {
+        id: "gam-4", title: "Forza Horizon 6", category: "Gaming", region: "Global",
+        date: "2027-01-21", source: "Playground Games · PS5 / Xbox / PC", searchQuery: "Forza Horizon 5",
+        desc: "Explore Japan in over 550 cars with the Racers Paradise expansion arriving January 21.",
+        wiki: "Forza_Horizon_6", trailerId: "c6O5J-8dz90", url: ""
+      },
+      {
+        id: "gam-6", title: "Fable (2027 Reboot)", category: "Gaming", region: "Europe",
+        date: "2027-02-23", source: "Xbox / PS5 / PC", searchQuery: "Fable",
+        desc: "Venture into Albion in Playground Games' open-world fantasy action RPG reboot.",
+        wiki: "Fable_(2027_video_game)", trailerId: "228B9kvO_G4", url: ""
+      },
+      {
+        id: "gam-5", title: "Until Dawn 2", category: "Gaming", region: "North America",
+        date: "2027-01-28", source: "PlayStation 5", searchQuery: "Until Dawn",
+        desc: "Interactive survival horror sequel following a ghost-hunting crew on an abandoned island.",
+        wiki: "Until_Dawn", trailerId: "Ihfe5wPnxVY", url: ""
+      },
+      {
+        id: "gam-7", title: "Tomb Raider: Legacy of Atlantis", category: "Gaming", region: "Global",
+        date: "2027-02-12", source: "Crystal Dynamics · PS5 / Xbox / PC", searchQuery: "Tomb Raider",
+        desc: "Unreal Engine 5 reimagining of Lara Croft's iconic 1996 expedition across Peru, Greece & Egypt.",
+        wiki: "Tomb_Raider", trailerId: "NyEBIG64vD0", url: ""
+      },
+      {
+        id: "gam-3", title: "Stranger Than Heaven", category: "Gaming", region: "Global",
+        date: "2027-01-15", source: "RGG Studio · PC / PS5 / Xbox", searchQuery: "Like a Dragon",
+        desc: "Fifty-year action-adventure saga across modern Japan from Ryu Ga Gotoku Studio.",
+        wiki: "", trailerId: "DyDqXbM-1e8", url: ""
+      },
+      {
+        id: "gam-2", title: "Professor Layton & the New World of Steam", category: "Gaming", region: "Asia-Pacific",
+        date: "2026-12-10", source: "LEVEL-5 · Switch / PS5 / PC", searchQuery: "Professor Layton",
+        desc: "Professor Layton and Luke tackle a new steampunk mystery in Steam Bison.",
+        wiki: "Professor_Layton_and_the_New_World_of_Steam", trailerId: "rC88zya7Ozg", url: ""
+      },
+      {
+        id: "mov-1", title: "Avengers: Doomsday", category: "Movies", region: "Global",
+        date: "2026-12-18", source: "Marvel Studios", searchQuery: "Avengers Doomsday",
+        desc: "Avengers, Wakandans, Fantastic Four & X-Men unite against Doctor Doom. In theaters globally today.",
+        wiki: "Avengers:_Doomsday", trailerId: "UfNu7pcR0e8", ticketUrl: "https://www.fandango.com/", ticketLabel: "🎟️ Cinema Showtimes", url: ""
+      },
+      {
+        id: "mov-2", title: "Dune: Part Three", category: "Movies", region: "Global",
+        date: "2026-12-18", source: "Warner Bros.", searchQuery: "Dune Part Three",
+        desc: "Denis Villeneuve's epic conclusion to the Dune trilogy arrives in IMAX and cinemas today.",
+        wiki: "Dune:_Part_Three", trailerId: "NdvqHc56lE0", ticketUrl: "https://www.imax.com/", ticketLabel: "🎟️ Book IMAX Tickets", url: ""
+      },
+      {
+        id: "mov-4", title: "Children of Blood and Bone", category: "Movies", region: "Global",
+        date: "2027-01-15", source: "Paramount Pictures", searchQuery: "Children of Blood and Bone",
+        desc: "Fantasy epic adapted from Tomi Adeyemi's novel starring Thuso Mbedu, Damson Idris & Idris Elba.",
+        wiki: "Children_of_Blood_and_Bone_(film)", trailerId: "HnWvg90lQt8", url: ""
+      },
+      {
+        id: "mov-5", title: "Spider-Man: Beyond the Spider-Verse", category: "Movies", region: "Global",
+        date: "2027-06-18", source: "Sony Pictures Animation", searchQuery: "Spider-Man Beyond the Spider-Verse",
+        desc: "Miles Morales returns for the finale of the Oscar-winning animated Spider-Verse trilogy.",
+        wiki: "Spider-Man:_Beyond_the_Spider-Verse", trailerId: "jvnKh_znwuE", url: ""
+      },
+      {
+        id: "bus-1", title: "2027 Global AI & Semiconductor Capex Outlook", category: "Business", region: "North America",
+        date: "2026-12-22", source: "Market Watch Brief",
+        desc: "Q1 cloud infrastructure & next-gen AI accelerator shipment schedules update ahead of CES 2027.",
+        wiki: "Semiconductor", url: ""
+      },
+      {
+        id: "bus-2", title: "East Africa Cross-Border Instant Payments Expansion", category: "Business", region: "Africa & Kenya",
+        date: "2027-01-05", source: "Regional Fintech Radar",
+        desc: "Updates on interoperability across mobile money wallets and regional banking corridors.",
+        wiki: "M-Pesa", url: ""
+      },
+      {
+        id: "pol-1", title: "World Economic Forum Annual Agenda (Davos 2027)", category: "Politics", region: "Europe",
+        date: "2027-01-18", source: "International Policy Tracker",
+        desc: "Global leaders, trade ministers, and tech regulators convene in Switzerland on AI & trade.",
+        wiki: "Davos", ticketUrl: "https://www.weforum.org/meetings/world-economic-forum-annual-meeting/", ticketLabel: "🪪 Official Forum Registration", url: ""
+      },
+      {
+        id: "trv-1", title: "Holiday Air Travel & Nairobi–Europe/Gulf Route Updates", category: "Travel", region: "Africa & Kenya",
+        date: "2026-12-20", source: "Aviation & Visa Watch",
+        desc: "Seasonal widebody capacity additions at JKIA, Kenya eTA processing reminders, and baggage updates.",
+        wiki: "Jomo_Kenyatta_International_Airport", ticketUrl: "https://www.etakenya.go.ke/", ticketLabel: "🪪 Apply for Kenya eTA", url: ""
+      },
+      {
+        id: "trv-2", title: "Europe Digital Border (EES / ETIAS) Rollout Tracker", category: "Travel", region: "Europe",
+        date: "2027-01-10", source: "Schengen Mobility Desk",
+        desc: "Important entry/exit biometric registration timeline for international passport holders.",
+        wiki: "Schengen_Area", ticketUrl: "https://travel-europe.europa.eu/etias_en", ticketLabel: "🪪 Official ETIAS Portal", url: ""
+      },
+      {
+        id: "tch-1", title: "CES 2027 — Global Consumer Tech Keynote", category: "Tech", region: "North America",
+        date: "2027-01-06", source: "Las Vegas Tech Summit",
+        desc: "Next-gen laptops, smart wearables, EVs, and robotics announcements from global brands.",
+        wiki: "Consumer_Electronics_Show", ticketUrl: "https://www.ces.tech/attend/", ticketLabel: "🎟️ Register for CES 2027", url: ""
+      }
+    ];
+
+    const LS_KEY = "pulse_global_gh_v1";
+    let hasBackend = false;
+
+    let state = {
+      font: "editorial",
+      customItems: [],
+      liveItems: [],
+      gameUpdates: [...STUDIO_FEED_SEED],
+      watchlist: [],
+      tracked: ["mov-1", "evt-1", "evt-5"],
+      wikiImages: JSON.parse(localStorage.getItem("pulse_wiki_cache") || "{}"),
+      notifications: [
+        { id: "n1", text: "Tonight in Nairobi: SolFest 2026, Jack White Live & Konshens Live!", time: "Today", unread: true },
+        { id: "n2", text: "Official EA, KONAMI & Valve in-game updates tracker active.", time: "Live", unread: true }
+      ]
+    };
+
+    let activeView = "all";
+    let activeCategory = "ALL";
+    let activeRegion = "ALL";
+    let trailerFilter = "ALL";
+    let studioFilter = "ALL";
+    let currentPlayingItemId = "mov-1";
+    let playerMode = window.location.hostname === "127.0.0.1" ? "auto" : "youtube";
+    let hlsInstance = null;
+    let searchQuery = "";
+    let tickerIdx = 0;
+
+    function updateClocks() {
+      const now = new Date();
+      const eat = new Date(now.getTime() + (3 * 60 + now.getTimezoneOffset()) * 60000);
+      const hh = String(eat.getHours()).padStart(2, "0");
+      const mm = String(eat.getMinutes()).padStart(2, "0");
+      const ss = String(eat.getSeconds()).padStart(2, "0");
+      document.getElementById("eat-clock").textContent = `EAT ${hh}:${mm}:${ss}`;
+
+      document.querySelectorAll("[data-live-cd]").forEach(el => {
+        const target = new Date(el.dataset.liveCd + "T00:00:00+03:00");
+        const diff = target - now;
+        if (diff <= 0) return;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = `${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+      });
+    }
+    setInterval(updateClocks, 1000);
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({
+          font: state.font,
+          watchlist: state.watchlist,
+          tracked: state.tracked,
+          customItems: state.customItems,
+          notifications: state.notifications
+        }));
+      } catch {}
+    }
+
+    async function initApp() {
+      // Check if Python SQLite backend is running; otherwise seamlessly use GitHub Pages localStorage mode
+      try {
+        const res = await fetch("/api/state");
+        const ct = res.headers.get("content-type") || "";
+        if (res.ok && ct.includes("application/json")) {
+          const db = await res.json();
+          hasBackend = true;
+          document.getElementById("mode-badge").textContent = "SQLITE LIVE";
+          state.font = db.font || "editorial";
+          state.watchlist = db.watchlist || [];
+          state.tracked = db.tracked || [];
+          state.customItems = db.customItems || [];
+          if (db.notifications?.length) state.notifications = db.notifications;
+        }
+      } catch {}
+
+      if (!hasBackend) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+          if (saved) {
+            state.font = saved.font || state.font;
+            state.watchlist = saved.watchlist || state.watchlist;
+            state.tracked = saved.tracked || state.tracked;
+            state.customItems = saved.customItems || state.customItems;
+            if (saved.notifications) state.notifications = saved.notifications;
+          }
+        } catch {}
+      }
+
+      document.body.dataset.font = state.font;
+      document.getElementById("font-switcher").value = state.font;
+
+      renderCategories();
+      renderToolbar();
+      renderFeed();
+      renderRightSidebar();
+      updateTickerBar();
+      updateClocks();
+      hydrateWikiImages();
+      loadGameUpdates();
+      loadLiveNews(false);
+    }
+
+    async function savePrefs() {
+      saveToLocalStorage();
+      if (!hasBackend) return;
+      try {
+        await fetch("/api/prefs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ font: state.font, watchlist: state.watchlist, tracked: state.tracked })
+        });
+      } catch {}
+    }
+
+    async function addNotification(text) {
+      const notif = {
+        id: "n-" + Date.now() + Math.random().toString(36).slice(2, 6),
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        unread: true
+      };
+      state.notifications.unshift(notif);
+      if (state.notifications.length > 30) state.notifications.pop();
+      saveToLocalStorage();
+      renderRightSidebar();
+      if (!hasBackend) return;
+      try {
+        await fetch("/api/notifications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "add", notif })
+        });
+      } catch {}
+    }
+
+    document.getElementById("font-switcher").addEventListener("change", e => {
+      state.font = e.target.value;
+      document.body.dataset.font = state.font;
+      savePrefs();
+      showToast(`Font changed to ${e.target.options[e.target.selectedIndex].text}`);
+    });
+
+    function getAllItems() {
+      return [...state.liveItems, ...state.customItems, ...SEED_ITEMS];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function extractYouTubeId(input) {
+      if (!input) return "";
+      const s = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getCountdownInfo(dateStr, isLiveApi = false) {
+      if (isLiveApi) return { text: "LIVE FEED", cls: "cd-live", diffDays: 0 };
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(dateStr + "T00:00:00");
+      const diffDays = Math.round((target - todayMidnight) / 86400000);
+
+      if (diffDays === 0) return { text: "TODAY", cls: "cd-today", diffDays };
+      if (diffDays > 0 && diffDays <= 14) return { text: `IN ${diffDays}D`, cls: "cd-soon", diffDays };
+      if (diffDays > 14) return { text: `IN ${diffDays}D`, cls: "cd-live", diffDays };
+      return { text: "OUT NOW", cls: "cd-out", diffDays };
+    }
+
+    // Official In-Game Updates (Backend or GitHub Pages Static RSS Bridge)
+    async function loadGameUpdates() {
+      if (hasBackend) {
+        try {
+          const res = await fetch("/api/game-updates");
+          if (res.ok) {
+            const data = await res.json();
+            if (data.updates?.length) state.gameUpdates = data.updates;
+          }
+        } catch {}
+      } else {
+        // GitHub Pages mode: pull live studio blogs via RSS2JSON + keep EA/KONAMI official links
+        const feeds = [
+          { url: "https://blog.playstation.com/feed/", studio: "PlayStation", game: "PS5 Updates", site: "https://blog.playstation.com/" },
+          { url: "https://news.xbox.com/en-us/feed/", studio: "Xbox", game: "Xbox Wire", site: "https://news.xbox.com/" },
+          { url: "https://www.minecraft.net/en-us/feeds/community-content/rss", studio: "Mojang", game: "Minecraft", site: "https://www.minecraft.net/en-us/articles" }
+        ];
+        const livePatches = [];
+        await Promise.allSettled(feeds.map(async f => {
+          try {
+            const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+            if (!r.ok) return;
+            const d = await r.json();
+            (d.items || []).slice(0, 2).forEach((it, i) => {
+              livePatches.push({
+                id: `gh-${f.studio}-${i}`,
+                studio: f.studio,
+                game: f.game,
+                tag: "PATCH",
+                date: (it.pubDate || "").slice(0, 10) || "Live",
+                title: it.title,
+                summary: (it.description || "").replace(/<[^>]+>/g, "").slice(0, 180),
+                url: it.link,
+                officialSite: f.site
+              });
+            });
+          } catch {}
+        }));
+        state.gameUpdates = [...STUDIO_FEED_SEED, ...livePatches];
+      }
+
+      updateTickerBar();
+      if (activeView === "patches") renderFeed();
+    }
+
+    function updateTickerBar() {
+      if (!state.gameUpdates.length) return;
+      const u = state.gameUpdates[tickerIdx % state.gameUpdates.length];
+      document.getElementById("ingame-ticker-text").innerHTML =
+        `<span class="studio-tag">[${escapeHtml(u.studio)} · ${escapeHtml(u.game)}]</span> ${escapeHtml(u.title)} (${u.date})`;
+      document.getElementById("ingame-official-link").href = u.url || u.officialSite;
+    }
+
+    setInterval(() => {
+      if (state.gameUpdates.length > 0) {
+        tickerIdx = (tickerIdx + 1) % state.gameUpdates.length;
+        updateTickerBar();
+      }
+    }, 5500);
+
+    // Live International News (Backend or Browser CORS APIs on GitHub Pages)
+    async function loadLiveNews(showNotice = true) {
+      const btn = document.getElementById("sync-live-btn");
+      btn.disabled = true;
+      btn.textContent = "Syncing...";
+
+      let items = [];
+      if (hasBackend) {
+        try {
+          const res = await fetch("/api/live-news");
+          if (res.ok) items = (await res.json()).items || [];
+        } catch {}
+      } else {
+        try {
+          const res = await fetch("https://api.spaceflightnewsapi.net/v4/articles/?limit=4");
+          if (res.ok) {
+            const d = await res.json();
+            (d.results || []).forEach(art => items.push({
+              id: "snapi-" + art.id, title: art.title, category: "Tech", region: "Global",
+              date: (art.published_at || "").slice(0, 10) || "Live", source: art.news_site || "Spaceflight",
+              desc: art.summary || "Live space & tech update.", image: art.image_url || "", url: art.url, isLiveApi: true
+            }));
+          }
+        } catch {}
+
+        try {
+          const idsRes = await fetch("https://hacker-news.firebaseio.com/v0/topstories.json");
+          if (idsRes.ok) {
+            const ids = (await idsRes.json()).slice(0, 4);
+            const stories = await Promise.all(ids.map(id => fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r => r.json())));
+            stories.forEach(st => {
+              if (st?.title) items.push({
+                id: "hn-" + st.id, title: st.title, category: "Business", region: "Global",
+                date: new Date((st.time || Date.now() / 1000) * 1000).toISOString().slice(0, 10),
+                source: "Hacker News", desc: `Score: ${st.score || 0} · Live international tech & startup news.`,
+                image: state.wikiImages["bus-1"] || "", url: st.url || `https://news.ycombinator.com/item?id=${st.id}`, isLiveApi: true
+              });
+            });
+          }
+        } catch {}
+
+        const rssFeeds = [
+          { url: "https://feeds.bbci.co.uk/news/world/rss.xml", cat: "Politics" },
+          { url: "https://feeds.bbci.co.uk/news/business/rss.xml", cat: "Business" },
+          { url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", cat: "Culture" }
+        ];
+        await Promise.allSettled(rssFeeds.map(async f => {
+          try {
+            const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+            if (!r.ok) return;
+            const d = await r.json();
+            (d.items || []).slice(0, 3).forEach((it, i) => items.push({
+              id: `rss-${f.cat}-${i}-${it.title.slice(0, 8)}`, title: it.title, category: f.cat, region: "Global",
+              date: (it.pubDate || "").slice(0, 10) || "Live", source: "BBC News",
+              desc: (it.description || "").replace(/<[^>]+>/g, "").slice(0, 160),
+              image: it.enclosure?.link || it.thumbnail || "", url: it.link, isLiveApi: true
+            }));
+          } catch {}
+        }));
+      }
+
+      if (items.length > 0) {
+        state.liveItems = items;
+        renderCategories();
+        renderFeed();
+        if (showNotice) {
+          addNotification(`Synced ${items.length} live global news & ${state.gameUpdates.length} studio game updates.`);
+          showToast(`Synced ${items.length} live stories!`);
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "⚡ Sync All Live";
+    }
+
+    document.getElementById("sync-live-btn").addEventListener("click", async () => {
+      await Promise.all([loadGameUpdates(), loadLiveNews(true)]);
+    });
+
+    setInterval(() => {
+      loadGameUpdates();
+      loadLiveNews(false);
+    }, 300000);
+
+    async function hydrateWikiImages() {
+      const pending = SEED_ITEMS.filter(item => item.wiki && !state.wikiImages[item.id]);
+      if (pending.length === 0) {
+        updateHeroImage();
+        return;
+      }
+
+      await Promise.allSettled(
+        pending.map(async item => {
+          try {
+            const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wiki)}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            const imgUrl = data.thumbnail?.source || data.originalimage?.source;
+            if (imgUrl) state.wikiImages[item.id] = imgUrl;
+          } catch {}
+        })
+      );
+
+      try { localStorage.setItem("pulse_wiki_cache", JSON.stringify(state.wikiImages)); } catch {}
+      updateHeroImage();
+      renderFeed();
+    }
+
+    function updateHeroImage() {
+      const heroImg = document.getElementById("hero-bg-img");
+      heroImg.src = state.wikiImages["mov-1"] || state.wikiImages["evt-7"] || "https://i.ytimg.com/vi/UfNu7pcR0e8/hqdefault.jpg";
+    }
+
+    // Trailer Player (YouTube on HTTPS GitHub Pages + Dailymotion + Native MP4)
+    function cleanupPlayers() {
+      if (hlsInstance) { try { hlsInstance.destroy(); } catch {} hlsInstance = null; }
+      document.getElementById("inline-player-container").innerHTML = "";
+      document.getElementById("modal-player-container").innerHTML = "";
+    }
+
+    function updateModeLabels() {
+      const map = { auto: "Source: Auto MP4", dailymotion: "Source: Dailymotion", youtube: "Source: YouTube" };
+      document.getElementById("inline-mode-btn").textContent = map[playerMode];
+      document.getElementById("modal-mode-btn").textContent = map[playerMode];
+    }
+
+    function cyclePlayerMode(slot) {
+      const order = ["youtube", "dailymotion", "auto"];
+      playerMode = order[(order.indexOf(playerMode) + 1) % order.length];
+      updateModeLabels();
+      const item = getAllItems().find(i => i.id === currentPlayingItemId);
+      if (item) mountVideoPlayer(slot, item, true);
+    }
+
+    async function mountVideoPlayer(slot, item, autoplay = true) {
+      cleanupPlayers();
+      updateModeLabels();
+      const container = document.getElementById(slot === "inline" ? "inline-player-container" : "modal-player-container");
+
+      if (playerMode === "youtube") {
+        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerId}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        return;
+      }
+
+      container.innerHTML = `<div style="color:#d8b4fe; font-size:0.82rem;">Loading stream for ${escapeHtml(item.title)}...</div>`;
+      let data = { streamUrl: "", streamType: "", dailymotionId: "" };
+      if (hasBackend) {
+        try {
+          const q = encodeURIComponent(item.searchQuery || item.title);
+          const res = await fetch(`/api/trailer?q=${q}&cat=${encodeURIComponent(item.category)}`);
+          if (res.ok) data = await res.json();
+        } catch {}
+      }
+
+      if (!data.dailymotionId) {
+        try {
+          const dmRes = await fetch(`https://api.dailymotion.com/videos?search=${encodeURIComponent((item.searchQuery || item.title) + " official trailer")}&fields=id&limit=1`);
+          if (dmRes.ok) data.dailymotionId = (await dmRes.json())?.list?.[0]?.id || "";
+        } catch {}
+      }
+
+      if (playerMode === "auto" && data.streamUrl) {
+        if (data.streamType === "mp4") {
+          container.innerHTML = `<video controls ${autoplay ? "autoplay" : ""} playsinline src="${escapeHtml(data.streamUrl)}" poster="https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg"></video>`;
+          return;
+        }
+        if (data.streamType === "hls") {
+          container.innerHTML = `<video id="hls-video-${slot}" controls ${autoplay ? "autoplay" : ""} playsinline poster="https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg"></video>`;
+          const video = document.getElementById(`hls-video-${slot}`);
+          if (window.Hls && Hls.isSupported()) {
+            hlsInstance = new Hls();
+            hlsInstance.loadSource(data.streamUrl);
+            hlsInstance.attachMedia(video);
+          } else {
+            video.src = data.streamUrl;
+          }
+          return;
+        }
+      }
+
+      if (data.dailymotionId) {
+        container.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${data.dailymotionId}?autoplay=${autoplay ? 1 : 0}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        return;
+      }
+
+      container.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.trailerId}?autoplay=${autoplay ? 1 : 0}&rel=0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+
+      const hero = document.getElementById("hero-spotlight");
+      const theater = document.getElementById("theater-box");
+      const feedGrid = document.getElementById("feed-grid");
+      const calView = document.getElementById("calendar-view");
+
+      if (viewName === "trailers") {
+        hero.style.display = "none";
+        theater.style.display = "block";
+        const firstTrailer = getAllItems().find(i => i.trailerId);
+        if (firstTrailer) playTrailerInTheater(firstTrailer.id, false);
+      } else {
+        hero.style.display = "flex";
+        theater.style.display = "none";
+        cleanupPlayers();
+      }
+
+      if (viewName === "calendar") {
+        feedGrid.style.display = "none";
+        calView.style.display = "block";
+      } else {
+        feedGrid.style.display = "grid";
+        calView.style.display = "none";
+      }
+
+      renderToolbar();
+      renderFeed();
+    }
+
+    function renderToolbar() {
+      const container = document.getElementById("toolbar-pills");
+      if (activeView === "trailers") {
+        container.innerHTML = `
+          <button class="pill-filter ${trailerFilter === "ALL" ? "active" : ""}" onclick="setTrailerFilter('ALL')">🎬🎮 All Trailers</button>
+          <button class="pill-filter ${trailerFilter === "Movies" ? "active" : ""}" onclick="setTrailerFilter('Movies')">🎬 Movies</button>
+          <button class="pill-filter ${trailerFilter === "Gaming" ? "active" : ""}" onclick="setTrailerFilter('Gaming')">🎮 Games</button>
+        `;
+      } else if (activeView === "patches") {
+        const studios = ["ALL", "EA", "KONAMI", "Valve", "GGG", "Krafton", "NetEase", "Mojang", "PlayStation", "Xbox"];
+        container.innerHTML = studios.map(s => `
+          <button class="pill-filter ${studioFilter === s ? "active" : ""}" onclick="setStudioFilter('${s}')">
+            ${s === "ALL" ? "🎮 All Studios" : s}
+          </button>
+        `).join("");
+      } else {
+        const regions = ["ALL", "Global", "Africa & Kenya", "North America", "Europe", "Asia-Pacific"];
+        container.innerHTML = regions.map(r => `
+          <button class="pill-filter ${activeRegion === r ? "active" : ""}" onclick="setRegionFilter('${r}')">
+            ${r === "ALL" ? "🌍 All Regions" : r}
+          </button>
+        `).join("");
+      }
+    }
+
+    function setTrailerFilter(val) { trailerFilter = val; renderToolbar(); renderFeed(); }
+    function setStudioFilter(val) { studioFilter = val; renderToolbar(); renderFeed(); }
+    function setRegionFilter(val) { activeRegion = val; renderToolbar(); renderFeed(); }
+
+    function renderCategories() {
+      const items = getAllItems();
+      document.getElementById("category-list").innerHTML = CATEGORIES.map(c => {
+        const count = c.id === "ALL" ? items.length : items.filter(i => i.category === c.id).length;
+        return `
+          <li class="cat-item ${activeCategory === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')">
+            <span>${c.icon} ${c.label}</span>
+            <span class="cat-count">${count}</span>
+          </li>`;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      if (activeView === "patches" || activeView === "calendar") switchView("all");
+      renderCategories();
+      renderFeed();
+    }
+
+    function renderFeed() {
+      if (activeView === "patches") return renderGamePatches();
+      if (activeView === "calendar") return renderCalendar();
+
+      let items = getAllItems();
+
+      if (activeView === "trailers") {
+        items = items.filter(i => i.trailerId && (i.category === "Movies" || i.category === "Gaming"));
+        if (trailerFilter !== "ALL") items = items.filter(i => i.category === trailerFilter);
+      } else if (activeView === "events") {
+        items = items.filter(i => i.category === "Events");
+        if (activeRegion !== "ALL") items = items.filter(i => i.region === activeRegion);
+      } else {
+        if (activeView === "watchlist") items = items.filter(i => state.watchlist.includes(i.id));
+        if (activeCategory !== "ALL") items = items.filter(i => i.category === activeCategory);
+        if (activeRegion !== "ALL") items = items.filter(i => i.region === activeRegion);
+      }
+
+      if (searchQuery) {
+        items = items.filter(i => `${i.title} ${i.desc} ${i.category} ${i.source} ${i.region}`.toLowerCase().includes(searchQuery));
+      }
+
+      document.getElementById("result-count").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
+      document.getElementById("watchlist-count").textContent = state.watchlist.length;
+
+      const grid = document.getElementById("feed-grid");
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">No releases or events match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const cd = getCountdownInfo(item.date, item.isLiveApi);
+        const isTracked = state.tracked.includes(item.id);
+        const isSaved = state.watchlist.includes(item.id);
+        const ytThumb = item.trailerId ? `https://i.ytimg.com/vi/${item.trailerId}/hqdefault.jpg` : "";
+        const coverUrl = activeView === "trailers" ? (ytThumb || item.image || state.wikiImages[item.id] || "") : (item.image || state.wikiImages[item.id] || ytThumb || "");
+        const icon = CAT_ICONS[item.category] || "🌐";
+
+        return `
+          <article class="release-card">
+            <div class="card-media">
+              <div class="card-fallback-art art-${item.category}">${icon}</div>
+              ${coverUrl ? `<img class="card-cover-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+              <div class="card-media-gradient"></div>
+              <div class="card-top-overlay">
+                <span class="cat-tag cat-${item.category}">${item.category}</span>
+                <span class="countdown-pill ${cd.cls}">${cd.text}</span>
+              </div>
+              ${item.trailerId ? `<button class="play-overlay-btn" title="Watch Trailer" onclick="handlePlayTrailer('${item.id}')">▶</button>` : ""}
+            </div>
+
+            <div class="card-body">
+              <div>
+                <h2 class="card-title">${escapeHtml(item.title)}</h2>
+                <p class="card-desc">${escapeHtml(item.desc)}</p>
+              </div>
+
+              ${item.ticketUrl ? `
+                <a class="ticket-cta" href="${escapeHtml(item.ticketUrl)}" target="_blank" rel="noopener">
+                  <span>${escapeHtml(item.ticketLabel || "🎟️ Get Tickets / Register")}</span>
+                  <span>Open ↗</span>
+                </a>
+              ` : ""}
+
+              <div class="card-meta">
+                <span>${item.source} · ${item.date}</span>
+                <div class="card-actions">
+                  ${item.trailerId ? `<button class="icon-btn trailer-pill" onclick="handlePlayTrailer('${item.id}')">▶ Trailer</button>` : ""}
+                  ${item.url ? `<a class="icon-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+                  <button class="icon-btn ${isTracked ? "tracked" : ""}" onclick="toggleTrack('${item.id}')">🔔</button>
+                  <button class="icon-btn ${isSaved ? "saved" : ""}" onclick="toggleWatchlist('${item.id}')">${isSaved ? "★" : "☆"}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderGamePatches() {
+      let list = state.gameUpdates;
+      if (studioFilter !== "ALL") list = list.filter(u => u.studio === studioFilter);
+      if (searchQuery) {
+        list = list.filter(u => `${u.studio} ${u.game} ${u.title} ${u.summary}`.toLowerCase().includes(searchQuery));
+      }
+
+      document.getElementById("result-count").textContent = `${list.length} official patch/event updates`;
+      const grid = document.getElementById("feed-grid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">No patches match that studio filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(u => `
+        <article class="patch-card">
+          <div>
+            <div class="patch-top">
+              <span class="studio-pill">${escapeHtml(u.studio)} · ${escapeHtml(u.game)}</span>
+              <span class="countdown-pill ${u.tag === "EVENT" ? "cd-today" : "cd-out"}">${u.tag}</span>
+            </div>
+            <h2 class="card-title" style="margin-top:0.5rem;">${escapeHtml(u.title)}</h2>
+            <p class="card-desc" style="-webkit-line-clamp:3;">${escapeHtml(u.summary)}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:0.5rem; gap:0.4rem; flex-wrap:wrap;">
+            <span style="font-size:0.66rem; color:var(--text-dim);">${u.date}</span>
+            <div style="display:flex; gap:0.3rem;">
+              <a class="icon-btn ticket-pill" href="${escapeHtml(u.url)}" target="_blank" rel="noopener">Official Notes ↗</a>
+              <a class="icon-btn" href="${escapeHtml(u.officialSite)}" target="_blank" rel="noopener">Studio Site ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCalendar() {
+      const items = getAllItems()
+        .filter(i => !i.isLiveApi && /^\d{4}-\d{2}-\d{2}$/.test(i.date))
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      document.getElementById("result-count").textContent = `${items.length} scheduled dates`;
+
+      const groups = {};
+      items.forEach(item => {
+        const dt = new Date(item.date + "T00:00:00");
+        const label = dt.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        if (!groups[label]) groups[label] = [];
+        groups[label].push(item);
+      });
+
+      document.getElementById("calendar-view").innerHTML = Object.entries(groups).map(([month, list]) => `
+        <div class="calendar-month">
+          <h3>📅 ${month}</h3>
+          ${list.map(it => {
+            const cd = getCountdownInfo(it.date);
+            return `
+              <div class="cal-row">
+                <div>
+                  <span class="cat-tag cat-${it.category}" style="margin-right:6px;">${it.category}</span>
+                  <strong style="font-weight:500;">${escapeHtml(it.title)}</strong>
+                  <span style="color:var(--text-dim); font-size:0.7rem; margin-left:6px;">(${it.date})</span>
+                </div>
+                <div style="display:flex; gap:0.4rem; align-items:center;">
+                  ${it.ticketUrl ? `<a class="icon-btn ticket-pill" href="${escapeHtml(it.ticketUrl)}" target="_blank" rel="noopener">🎟️ Tickets ↗</a>` : ""}
+                  <span class="countdown-pill ${cd.cls}" ${cd.diffDays > 0 ? `data-live-cd="${it.date}"` : ""}>${cd.text}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+      updateClocks();
+    }
+
+    function handlePlayTrailer(itemId) {
+      if (activeView === "trailers") {
+        playTrailerInTheater(itemId, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        openTrailerModal(itemId);
+      }
+    }
+
+    function playTrailerInTheater(itemId, autoplay = true) {
+      const item = getAllItems().find(i => i.id === itemId);
+      if (!item || !item.trailerId) return;
+      currentPlayingItemId = itemId;
+      document.getElementById("theater-title").textContent = `${item.title} — Trailer`;
+      document.getElementById("theater-sub").textContent = `${item.category} · ${item.source} · Release: ${item.date}`;
+      document.getElementById("theater-yt-link").href = `https://www.youtube.com/watch?v=${item.trailerId}`;
+      mountVideoPlayer("inline", item, autoplay);
+    }
+
+    function openTrailerModal(itemId) {
+      const item = getAllItems().find(i => i.id === itemId);
+      if (!item || !item.trailerId) return;
+      currentPlayingItemId = itemId;
+      document.getElementById("modal-trailer-title").textContent = `${item.title} — Trailer`;
+      document.getElementById("modal-trailer-sub").textContent = `${item.category} · ${item.source} · Release: ${item.date}`;
+      document.getElementById("modal-trailer-yt").href = `https://www.youtube.com/watch?v=${item.trailerId}`;
+      document.getElementById("trailer-modal").classList.add("open");
+      mountVideoPlayer("modal", item, true);
+    }
+
+    function closeTrailerModal() {
+      cleanupPlayers();
+      document.getElementById("trailer-modal").classList.remove("open");
+    }
+
+    function renderRightSidebar() {
+      const nList = document.getElementById("notif-list");
+      document.getElementById("notif-badge").textContent = state.notifications.length;
+
+      if (state.notifications.length === 0) {
+        nList.innerHTML = `<p style="font-size:0.72rem; color:var(--text-dim);">No notifications yet.</p>`;
+      } else {
+        nList.innerHTML = state.notifications.map(n => `
+          <div class="notif-item ${n.unread ? "unread" : ""}">
+            <div>${escapeHtml(n.text)}</div>
+            <div class="notif-time">${escapeHtml(n.time)}</div>
+          </div>
+        `).join("");
+      }
+
+      const upcoming = getAllItems()
+        .filter(i => !i.isLiveApi && getCountdownInfo(i.date).diffDays >= 0)
+        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        .slice(0, 6);
+
+      document.getElementById("upcoming-radar").innerHTML = upcoming.map(u => {
+        const cd = getCountdownInfo(u.date);
+        return `
+          <div class="radar-row">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(u.title)}</span>
+            <span class="countdown-pill ${cd.cls}" style="flex-shrink:0;" ${cd.diffDays > 0 ? `data-live-cd="${u.date}"` : ""}>${cd.text}</span>
+          </div>
+        `;
+      }).join("");
+      updateClocks();
+    }
+
+    function toggleTrack(id) {
+      const item = getAllItems().find(i => i.id === id);
+      if (!item) return;
+
+      if (state.tracked.includes(id)) {
+        state.tracked = state.tracked.filter(x => x !== id);
+        showToast("Removed release alert.");
+      } else {
+        state.tracked.push(id);
+        addNotification(`Tracking "${item.title}" (${item.date}).`);
+        showToast(`Alerts enabled for ${item.title}`);
+        fireBrowserPush("PULSE GLOBAL · Tracking Active", `${item.title} (${item.date})`);
+      }
+      savePrefs();
+      renderFeed();
+    }
+
+    function toggleWatchlist(id) {
+      if (state.watchlist.includes(id)) {
+        state.watchlist = state.watchlist.filter(x => x !== id);
+        showToast("Removed from Watchlist.");
+      } else {
+        state.watchlist.push(id);
+        showToast("Saved to Watchlist!");
+      }
+      savePrefs();
+      renderFeed();
+    }
+
+    function fireBrowserPush(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    }
+
+    document.getElementById("enable-push-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("Browser notifications not supported.");
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        showToast("Desktop notifications enabled!");
+        fireBrowserPush("PULSE GLOBAL", "Live international release, game patch & event alerts active!");
+      } else {
+        showToast("Notification permission denied.");
+      }
+    });
+
+    document.getElementById("test-alert-btn").addEventListener("click", () => {
+      addNotification("Test Alert: Official game patch & global release monitor active.");
+      fireBrowserPush("PULSE GLOBAL · Instant Alert", "You will receive alerts here when tracked drops go live!");
+      showToast("Alert added to Notification Feed!");
+    });
+
+    document.getElementById("clear-notifs-btn").addEventListener("click", async () => {
+      state.notifications = [];
+      saveToLocalStorage();
+      renderRightSidebar();
+      if (hasBackend) {
+        try {
+          await fetch("/api/notifications", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "clear" })
+          });
+        } catch {}
+      }
+    });
+
+    document.getElementById("open-add-btn").addEventListener("click", () => {
+      document.getElementById("new-date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("add-modal").classList.add("open");
+    });
+
+    function closeAddModal() { document.getElementById("add-modal").classList.remove("open"); }
+
+    document.getElementById("save-custom-btn").addEventListener("click", async () => {
+      const title = document.getElementById("new-title").value.trim();
+      const cat = document.getElementById("new-cat").value;
+      const region = document.getElementById("new-region").value;
+      const date = document.getElementById("new-date").value;
+      const ticketUrl = document.getElementById("new-ticket").value.trim();
+      const trailerId = extractYouTubeId(document.getElementById("new-trailer").value);
+      const image = document.getElementById("new-img").value.trim();
+      const desc = document.getElementById("new-desc").value.trim();
+
+      if (!title || !date) return showToast("Please enter both a title and date.");
+
+      const newItem = {
+        id: "custom-" + Date.now(),
+        title, category: cat, region, date,
+        ticketUrl, ticketLabel: ticketUrl ? "🎟️ Tickets / Register" : "",
+        trailerId, image, source: "Custom Tracker",
+        desc: desc || "User-tracked international release / event.", url: ""
+      };
+
+      state.customItems.unshift(newItem);
+      state.tracked.push(newItem.id);
+      if (hasBackend) {
+        try {
+          await fetch("/api/custom-item", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ item: newItem })
+          });
+        } catch {}
+      }
+      savePrefs();
+      addNotification(`Tracked "${title}" (${date}).`);
+
+      document.getElementById("new-title").value = "";
+      document.getElementById("new-ticket").value = "";
+      document.getElementById("new-trailer").value = "";
+      document.getElementById("new-img").value = "";
+      document.getElementById("new-desc").value = "";
+      closeAddModal();
+      renderCategories();
+      renderFeed();
+      renderRightSidebar();
+      showToast("Saved & tracked!");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderFeed();
+    });
+
+    initApp();
+  </script>
+</body>
+</html>
