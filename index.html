@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>PULSE · GLOBAL | Releases, Patches, Events & Trailers</title>
+  <title>PULSE · GLOBAL | Releases, Kenya & World Radar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -498,6 +498,7 @@
     .art-Travel { background: radial-gradient(circle at 30% 20%, #0f766e, #110822 80%); }
     .art-Tech { background: radial-gradient(circle at 30% 20%, #4c1d95, #110822 80%); }
     .art-Culture { background: radial-gradient(circle at 30% 20%, #a21caf, #110822 80%); }
+    .art-Sports { background: radial-gradient(circle at 30% 20%, #065f46, #110822 80%); }
 
     .card-cover-img {
       position: relative;
@@ -572,6 +573,7 @@
     .cat-Travel { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.45); }
     .cat-Tech { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.5); }
     .cat-Culture { color: #f5d0fe; border-color: rgba(232, 121, 249, 0.5); }
+    .cat-Sports { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.55); }
 
     .countdown-pill {
       font-size: 0.58rem;
@@ -908,8 +910,8 @@
   <div class="layout">
     <aside class="panel sidebar-left">
       <div class="filter-group">
-        <div class="filter-title">Search Releases, Patches & Events</div>
-        <input type="text" id="search-input" class="search-box" placeholder="EA FC, Konami, SolFest, Dune..." />
+        <div class="filter-title">Search Releases, Patches & Kenya</div>
+        <input type="text" id="search-input" class="search-box" placeholder="Kenya, EA FC, Konami, Dune..." />
       </div>
 
       <div class="filter-group">
@@ -924,13 +926,13 @@
         <div class="hero-scrim"></div>
         <div class="hero-content">
           <div>
-            <span class="hero-eyebrow">GLOBAL RADAR · NAIROBI EAT (UTC+3)</span>
-            <h1>Live Releases, Official Studio Patches & Global Tickets</h1>
-            <p>Tracking official **EA / KONAMI / Valve** in-game events, international news feeds, global event tickets, and HD trailers.</p>
+            <span class="hero-eyebrow">KENYA & GLOBAL RADAR · EAT (UTC+3)</span>
+            <h1>Live Releases, Kenya & Africa News, Patches & Tickets</h1>
+            <p>Now streaming live feeds from <strong>Capital FM Kenya, KBC, BBC Africa, TechCabal, Disrupt Africa & BBC Football</strong> alongside official EA/KONAMI updates.</p>
           </div>
           <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
             <div class="eat-clock" id="eat-clock">EAT --:--:--</div>
-            <button class="btn btn-emerald" onclick="switchView('patches')">🎮 Game Patches</button>
+            <button class="btn btn-emerald" onclick="setRegionFilter('Africa & Kenya')">🇰🇪 Kenya & Africa</button>
             <button class="btn btn-gold" onclick="switchView('events')">🎟️ Events</button>
           </div>
         </div>
@@ -1012,6 +1014,7 @@
           <label>Category</label>
           <select id="new-cat">
             <option value="Events">🎪 Entertainment Events</option>
+            <option value="Sports">⚽ Sports & Football</option>
             <option value="Gaming">🎮 Gaming</option>
             <option value="Movies">🎬 Movies & TV</option>
             <option value="Business">💼 Business & Finance</option>
@@ -1062,6 +1065,7 @@
     const CATEGORIES = [
       { id: "ALL", label: "All Categories", icon: "🌐" },
       { id: "Events", label: "Events & Tickets", icon: "🎪" },
+      { id: "Sports", label: "Sports & Football", icon: "⚽" },
       { id: "Gaming", label: "Gaming", icon: "🎮" },
       { id: "Movies", label: "Movies & TV", icon: "🎬" },
       { id: "Business", label: "Business & Markets", icon: "💼" },
@@ -1072,11 +1076,10 @@
     ];
 
     const CAT_ICONS = {
-      Events: "🎪", Gaming: "🎮", Movies: "🎬", Business: "📈",
+      Events: "🎪", Sports: "⚽", Gaming: "🎮", Movies: "🎬", Business: "📈",
       Politics: "🏛️", Travel: "✈️", Tech: "🚀", Culture: "🎵"
     };
 
-    // Official Studio Game Patch & Event Seed (used automatically on static GitHub Pages)
     const STUDIO_FEED_SEED = [
       {
         id: "st-ea-fc", studio: "EA", game: "EA SPORTS FC 26", tag: "EVENT", date: "2026-12-18",
@@ -1163,7 +1166,7 @@
         wiki: "Konshens", ticketUrl: "https://tikiti.co.ke/", ticketLabel: "🎟️ Buy Tickets on Tikiti", url: ""
       },
       {
-        id: "evt-4", title: "HSBC SVNS 2 Nairobi — International Rugby", category: "Events", region: "Africa & Kenya",
+        id: "evt-4", title: "HSBC SVNS 2 Nairobi — International Rugby", category: "Sports", region: "Africa & Kenya",
         date: "2027-01-23", source: "Talanta Sports Stadium, Nairobi",
         desc: "World Rugby Sevens Challenger Series stops in Nairobi (Jan 23–24). Passes from KES 1,500.",
         wiki: "Kenya_national_rugby_sevens_team", ticketUrl: "https://tikohub.com/", ticketLabel: "🎟️ Buy Tickets on TikoHUB", url: ""
@@ -1296,7 +1299,7 @@
       }
     ];
 
-    const LS_KEY = "pulse_global_gh_v1";
+    const LS_KEY = "pulse_global_gh_v2";
     let hasBackend = false;
 
     let state = {
@@ -1308,7 +1311,7 @@
       tracked: ["mov-1", "evt-1", "evt-5"],
       wikiImages: JSON.parse(localStorage.getItem("pulse_wiki_cache") || "{}"),
       notifications: [
-        { id: "n1", text: "Tonight in Nairobi: SolFest 2026, Jack White Live & Konshens Live!", time: "Today", unread: true },
+        { id: "n1", text: "Update #1 Active: Live Kenya, Africa & Football feeds enabled!", time: "Today", unread: true },
         { id: "n2", text: "Official EA, KONAMI & Valve in-game updates tracker active.", time: "Live", unread: true }
       ]
     };
@@ -1358,7 +1361,6 @@
     }
 
     async function initApp() {
-      // Check if Python SQLite backend is running; otherwise seamlessly use GitHub Pages localStorage mode
       try {
         const res = await fetch("/api/state");
         const ct = res.headers.get("content-type") || "";
@@ -1481,7 +1483,7 @@
       return { text: "OUT NOW", cls: "cd-out", diffDays };
     }
 
-    // Official In-Game Updates (Backend or GitHub Pages Static RSS Bridge)
+    // Official In-Game Updates
     async function loadGameUpdates() {
       if (hasBackend) {
         try {
@@ -1492,7 +1494,6 @@
           }
         } catch {}
       } else {
-        // GitHub Pages mode: pull live studio blogs via RSS2JSON + keep EA/KONAMI official links
         const feeds = [
           { url: "https://blog.playstation.com/feed/", studio: "PlayStation", game: "PS5 Updates", site: "https://blog.playstation.com/" },
           { url: "https://news.xbox.com/en-us/feed/", studio: "Xbox", game: "Xbox Wire", site: "https://news.xbox.com/" },
@@ -1507,14 +1508,11 @@
             (d.items || []).slice(0, 2).forEach((it, i) => {
               livePatches.push({
                 id: `gh-${f.studio}-${i}`,
-                studio: f.studio,
-                game: f.game,
-                tag: "PATCH",
+                studio: f.studio, game: f.game, tag: "PATCH",
                 date: (it.pubDate || "").slice(0, 10) || "Live",
                 title: it.title,
                 summary: (it.description || "").replace(/<[^>]+>/g, "").slice(0, 180),
-                url: it.link,
-                officialSite: f.site
+                url: it.link, officialSite: f.site
               });
             });
           } catch {}
@@ -1541,7 +1539,7 @@
       }
     }, 5500);
 
-    // Live International News (Backend or Browser CORS APIs on GitHub Pages)
+    // Live International + Kenya & Africa News (Capital FM, KBC, BBC Africa, TechCabal, Disrupt Africa, BBC Sport)
     async function loadLiveNews(showNotice = true) {
       const btn = document.getElementById("sync-live-btn");
       btn.disabled = true;
@@ -1553,62 +1551,88 @@
           const res = await fetch("/api/live-news");
           if (res.ok) items = (await res.json()).items || [];
         } catch {}
-      } else {
-        try {
-          const res = await fetch("https://api.spaceflightnewsapi.net/v4/articles/?limit=4");
-          if (res.ok) {
-            const d = await res.json();
-            (d.results || []).forEach(art => items.push({
-              id: "snapi-" + art.id, title: art.title, category: "Tech", region: "Global",
-              date: (art.published_at || "").slice(0, 10) || "Live", source: art.news_site || "Spaceflight",
-              desc: art.summary || "Live space & tech update.", image: art.image_url || "", url: art.url, isLiveApi: true
-            }));
-          }
-        } catch {}
-
-        try {
-          const idsRes = await fetch("https://hacker-news.firebaseio.com/v0/topstories.json");
-          if (idsRes.ok) {
-            const ids = (await idsRes.json()).slice(0, 4);
-            const stories = await Promise.all(ids.map(id => fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r => r.json())));
-            stories.forEach(st => {
-              if (st?.title) items.push({
-                id: "hn-" + st.id, title: st.title, category: "Business", region: "Global",
-                date: new Date((st.time || Date.now() / 1000) * 1000).toISOString().slice(0, 10),
-                source: "Hacker News", desc: `Score: ${st.score || 0} · Live international tech & startup news.`,
-                image: state.wikiImages["bus-1"] || "", url: st.url || `https://news.ycombinator.com/item?id=${st.id}`, isLiveApi: true
-              });
-            });
-          }
-        } catch {}
-
-        const rssFeeds = [
-          { url: "https://feeds.bbci.co.uk/news/world/rss.xml", cat: "Politics" },
-          { url: "https://feeds.bbci.co.uk/news/business/rss.xml", cat: "Business" },
-          { url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", cat: "Culture" }
-        ];
-        await Promise.allSettled(rssFeeds.map(async f => {
-          try {
-            const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
-            if (!r.ok) return;
-            const d = await r.json();
-            (d.items || []).slice(0, 3).forEach((it, i) => items.push({
-              id: `rss-${f.cat}-${i}-${it.title.slice(0, 8)}`, title: it.title, category: f.cat, region: "Global",
-              date: (it.pubDate || "").slice(0, 10) || "Live", source: "BBC News",
-              desc: (it.description || "").replace(/<[^>]+>/g, "").slice(0, 160),
-              image: it.enclosure?.link || it.thumbnail || "", url: it.link, isLiveApi: true
-            }));
-          } catch {}
-        }));
       }
+
+      // Kenya, Africa, Sports & Global RSS Feeds via RSS2JSON
+      const rssFeeds = [
+        { url: "https://www.capitalfm.co.ke/news/feed/", cat: "Business", reg: "Africa & Kenya", src: "Capital FM Kenya" },
+        { url: "https://www.kbc.co.ke/feed/", cat: "Politics", reg: "Africa & Kenya", src: "KBC Digital" },
+        { url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml", cat: "Politics", reg: "Africa & Kenya", src: "BBC Africa" },
+        { url: "https://techcabal.com/feed/", cat: "Tech", reg: "Africa & Kenya", src: "TechCabal" },
+        { url: "https://disruptafrica.com/feed/", cat: "Business", reg: "Africa & Kenya", src: "Disrupt Africa" },
+        { url: "https://feeds.bbci.co.uk/sport/football/rss.xml", cat: "Sports", reg: "Global", src: "BBC Football" },
+        { url: "https://feeds.bbci.co.uk/news/world/rss.xml", cat: "Politics", reg: "Global", src: "BBC World" },
+        { url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", cat: "Culture", reg: "Global", src: "BBC Arts" }
+      ];
+
+      await Promise.allSettled(rssFeeds.map(async f => {
+        try {
+          const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+          if (!r.ok) return;
+          const d = await r.json();
+          (d.items || []).slice(0, 3).forEach((it, i) => {
+            if (!it.title) return;
+            items.push({
+              id: `rss-${f.src}-${i}-${it.title.slice(0, 10)}`,
+              title: it.title,
+              category: f.cat,
+              region: f.reg,
+              date: (it.pubDate || "").slice(0, 10) || "Live",
+              source: f.src,
+              desc: (it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 175) || `Live report from ${f.src}.`,
+              image: it.enclosure?.link || it.thumbnail || "",
+              url: it.link,
+              isLiveApi: true
+            });
+          });
+        } catch {}
+      }));
+
+      // Native CORS Spaceflight & Hacker News
+      try {
+        const res = await fetch("https://api.spaceflightnewsapi.net/v4/articles/?limit=3");
+        if (res.ok) {
+          const d = await res.json();
+          (d.results || []).forEach(art => items.push({
+            id: "snapi-" + art.id, title: art.title, category: "Tech", region: "Global",
+            date: (art.published_at || "").slice(0, 10) || "Live", source: art.news_site || "Spaceflight",
+            desc: art.summary || "Live space & tech update.", image: art.image_url || "", url: art.url, isLiveApi: true
+          }));
+        }
+      } catch {}
+
+      try {
+        const idsRes = await fetch("https://hacker-news.firebaseio.com/v0/topstories.json");
+        if (idsRes.ok) {
+          const ids = (await idsRes.json()).slice(0, 3);
+          const stories = await Promise.all(ids.map(id => fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`).then(r => r.json())));
+          stories.forEach(st => {
+            if (st?.title) items.push({
+              id: "hn-" + st.id, title: st.title, category: "Business", region: "Global",
+              date: new Date((st.time || Date.now() / 1000) * 1000).toISOString().slice(0, 10),
+              source: "Hacker News", desc: `Score: ${st.score || 0} · Live international tech & startup news.`,
+              image: state.wikiImages["bus-1"] || "", url: st.url || `https://news.ycombinator.com/item?id=${st.id}`, isLiveApi: true
+            });
+          });
+        }
+      } catch {}
+
+      // Deduplicate by title
+      const seen = new Set();
+      items = items.filter(it => {
+        const key = it.title.toLowerCase().trim();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
 
       if (items.length > 0) {
         state.liveItems = items;
         renderCategories();
         renderFeed();
         if (showNotice) {
-          addNotification(`Synced ${items.length} live global news & ${state.gameUpdates.length} studio game updates.`);
-          showToast(`Synced ${items.length} live stories!`);
+          addNotification(`Synced ${items.length} live Kenya, Africa, Football & World stories.`);
+          showToast(`Synced ${items.length} live Kenya & Global stories!`);
         }
       }
 
@@ -1654,7 +1678,6 @@
       heroImg.src = state.wikiImages["mov-1"] || state.wikiImages["evt-7"] || "https://i.ytimg.com/vi/UfNu7pcR0e8/hqdefault.jpg";
     }
 
-    // Trailer Player (YouTube on HTTPS GitHub Pages + Dailymotion + Native MP4)
     function cleanupPlayers() {
       if (hlsInstance) { try { hlsInstance.destroy(); } catch {} hlsInstance = null; }
       document.getElementById("inline-player-container").innerHTML = "";
@@ -1777,10 +1800,10 @@
           </button>
         `).join("");
       } else {
-        const regions = ["ALL", "Global", "Africa & Kenya", "North America", "Europe", "Asia-Pacific"];
+        const regions = ["ALL", "Africa & Kenya", "Global", "North America", "Europe", "Asia-Pacific"];
         container.innerHTML = regions.map(r => `
           <button class="pill-filter ${activeRegion === r ? "active" : ""}" onclick="setRegionFilter('${r}')">
-            ${r === "ALL" ? "🌍 All Regions" : r}
+            ${r === "ALL" ? "🌍 All Regions" : (r === "Africa & Kenya" ? "🇰🇪 Africa & Kenya" : r)}
           </button>
         `).join("");
       }
@@ -1788,7 +1811,12 @@
 
     function setTrailerFilter(val) { trailerFilter = val; renderToolbar(); renderFeed(); }
     function setStudioFilter(val) { studioFilter = val; renderToolbar(); renderFeed(); }
-    function setRegionFilter(val) { activeRegion = val; renderToolbar(); renderFeed(); }
+    function setRegionFilter(val) {
+      activeRegion = val;
+      if (activeView === "patches" || activeView === "calendar" || activeView === "trailers") switchView("all");
+      renderToolbar();
+      renderFeed();
+    }
 
     function renderCategories() {
       const items = getAllItems();
